@@ -1,0 +1,1829 @@
+  ABINIT 10.7.0.3
+  
+-instrng: 35 lines of input have been read from file gw.abi
+
+
+.Version 10.7.0.3 of ABINIT, released Dec 2025.
+.(MPI version, prepared for a aarch64_darwin23.6.0_gnu14.2 computer) 
+
+.Copyright (C) 1998-2025 ABINIT group . 
+ ABINIT comes with ABSOLUTELY NO WARRANTY.
+ It is free software, and you are welcome to redistribute it
+ under certain conditions (GNU General Public License,
+ see ~abinit/COPYING or http://www.gnu.org/copyleft/gpl.txt).
+
+ ABINIT is a project of the Universite Catholique de Louvain,
+ Corning Inc. and other collaborators, see ~abinit/doc/developers/contributors.txt .
+ Please read https://docs.abinit.org/theory/acknowledgments for suggested
+ acknowledgments of the ABINIT effort.
+ For more information, see https://www.abinit.org .
+
+.Starting date : Tue 13 Jan 2026.
+- ( at 14h09 )
+  
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+ === Build Information === 
+  Version       : 10.7.0.3
+  Build target  : aarch64_darwin23.6.0_gnu14.2
+  Build date    : 20260113
+
+ === Compiler Suite === 
+  C compiler       : llvm16.0
+  C++ compiler     : llvm16.0
+  Fortran compiler : gnu14.2
+  CFLAGS           : -g -O2 -mtune=native -mcpu=native
+  CXXFLAGS         : -g -O2 -mtune=native -mcpu=native
+  FCFLAGS          : -g -ffree-line-length-none -fallow-argument-mismatch       -I/Users/giantomassi/git_repos/abinit/_build/fallbacks/install_fb/gnu/14.2/netcdf4/default/include  -I/Users/giantomassi/git_repos/abinit/_build/fallbacks/install_fb/gnu/14.2/netcdf4_fortran/default/include   -I/Users/giantomassi/CODES/wannier90-3.1.0/_build/include
+  FC_LDFLAGS       : 
+
+ === Optimizations === 
+  Debug level        : basic
+  Optimization level : standard
+  Architecture       : arm_unknown
+
+ === Multicore === 
+  Parallel build : /Users/giantomassi/local/
+  Parallel I/O   : 
+  openMP support : 
+  GPU support    : @with_gpu@
+
+ === Connectors / Fallbacks === 
+  LINALG flavor  : netlib+openblas
+  FFT flavor     : fftw3
+  HDF5           : yes
+  NetCDF         : yes
+  NetCDF Fortran : yes
+  LibXC          : yes
+  Wannier90      : yes
+
+ === Experimental features === 
+  Exports             : @enable_exports@
+  GW double-precision : yes
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Default optimizations:
+   -O2 -march=native
+
+
+ Optimizations for 43_ptgroups:
+   -O0
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ CPP options activated during the build:
+
+                   CC_LLVM                  CXX_LLVM                    FC_GNU
+ 
+ HAVE_FC_ALLOCATABLE_DT...             HAVE_FC_ASYNC         HAVE_FC_BACKTRACE
+ 
+  HAVE_FC_COMMAND_ARGUMENT      HAVE_FC_COMMAND_LINE        HAVE_FC_CONTIGUOUS
+ 
+           HAVE_FC_CPUTIME              HAVE_FC_EXIT             HAVE_FC_FLUSH
+ 
+             HAVE_FC_GAMMA            HAVE_FC_GETENV   HAVE_FC_IEEE_ARITHMETIC
+ 
+   HAVE_FC_IEEE_EXCEPTIONS          HAVE_FC_INT_QUAD             HAVE_FC_IOMSG
+ 
+     HAVE_FC_ISO_C_BINDING  HAVE_FC_ISO_FORTRAN_2008        HAVE_FC_LONG_LINES
+ 
+        HAVE_FC_MOVE_ALLOC  HAVE_FC_ON_THE_FLY_SHAPE           HAVE_FC_PRIVATE
+ 
+         HAVE_FC_PROTECTED           HAVE_FC_SHIFTLR         HAVE_FC_STREAM_IO
+ 
+            HAVE_FC_SYSTEM                HAVE_FFTW3          HAVE_FORTRAN2003
+ 
+               HAVE_GW_DPC                 HAVE_HDF5             HAVE_HDF5_MPI
+ 
+        HAVE_LIBPAW_ABINIT      HAVE_LIBTETRA_ABINIT                HAVE_LIBXC
+ 
+         HAVE_LINALG_AXPBY         HAVE_LINALG_GEMMT HAVE_LINALG_OPENBLAS_T...
+ 
+     HAVE_LINALG_SCALAPACK        HAVE_MEM_PROFILING                  HAVE_MPI
+ 
+                 HAVE_MPI2         HAVE_MPI2_INPLACE       HAVE_MPI_IALLGATHER
+ 
+       HAVE_MPI_IALLREDUCE        HAVE_MPI_IALLTOALL       HAVE_MPI_IALLTOALLV
+ 
+           HAVE_MPI_IBCAST         HAVE_MPI_IGATHERV        HAVE_MPI_INTEGER16
+ 
+               HAVE_MPI_IO HAVE_MPI_TYPE_CREATE_S...               HAVE_NETCDF
+ 
+       HAVE_NETCDF_FORTRAN   HAVE_NETCDF_FORTRAN_MPI           HAVE_NETCDF_MPI
+ 
+         HAVE_TIMER_ABINIT            HAVE_WANNIER90                            
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+- input  file    -> gw.abi
+- output file    -> gw.abo
+- root for input  files -> gwi
+- root for output files -> gwo
+
+ abinit : after writing the name of files
+ Netcdf library supports MPI-IO
+-instrng: 35 lines of input have been read from file gw.abi
+
+ For atom type 1, psp file is C.psp8
+  read the values zionpsp=  4.0 , pspcod=   8 , lmax=   1
+
+ inpspheads: deduce mpsang = 2, n1xccc = 2501.
+
+======================================================= 
+ invars1m : enter jdtset= 1
+ Initializing lattice and positions from: abifile:gso_DEN.nc
+  xred   is defined in input file
+ ingeo: takes atomic coordinates from input array xred
+
+ symlatt: the Bravais lattice is cF (face-centered cubic)
+
+--- !COMMENT
+src_file: m_symfind.F90
+src_line: 1223
+message: |
+    The Bravais lattice determined only from the primitive
+    vectors, bravais(1)=  7, is more symmetric
+    than the real one, iholohedry=  1, obtained by taking into
+    account the atomic positions. Start deforming the primitive vector set.
+...
+
+
+ symlatt: the Bravais lattice is mC (one-face-centered monoclinic)
+
+--- !COMMENT
+src_file: m_symfind.F90
+src_line: 1232
+message: |
+    The Bravais lattice determined from modified primitive
+    vectors, bravais(1)=  2, has a lower symmetry than before,
+    but is still more symmetric than the real one, iholohedry=  1
+    obtained by taking into account the atomic positions.
+...
+
+
+ symlatt: the Bravais lattice is aP (primitive triclinic)
+ symspgr: spgroup=   1  P1   (=C1^1)
+
+======================================================= 
+ invars1m : enter jdtset= 2
+ Initializing lattice and positions from: abifile:gso_DEN.nc
+  xred   is defined in input file
+ ingeo: takes atomic coordinates from input array xred
+
+ symlatt: the Bravais lattice is cF (face-centered cubic)
+
+--- !COMMENT
+src_file: m_symfind.F90
+src_line: 1223
+message: |
+    The Bravais lattice determined only from the primitive
+    vectors, bravais(1)=  7, is more symmetric
+    than the real one, iholohedry=  1, obtained by taking into
+    account the atomic positions. Start deforming the primitive vector set.
+...
+
+
+ symlatt: the Bravais lattice is mC (one-face-centered monoclinic)
+
+--- !COMMENT
+src_file: m_symfind.F90
+src_line: 1232
+message: |
+    The Bravais lattice determined from modified primitive
+    vectors, bravais(1)=  2, has a lower symmetry than before,
+    but is still more symmetric than the real one, iholohedry=  1
+    obtained by taking into account the atomic positions.
+...
+
+
+ symlatt: the Bravais lattice is aP (primitive triclinic)
+ symspgr: spgroup=   1  P1   (=C1^1)
+
+--- !COMMENT
+src_file: m_gsphere.F90
+src_line: 1548
+message: |
+    One of the three variables ecutsigx, npwsigx, or nshsigx
+    must be non-null. Returning.
+...
+
+ For input ecut=  4.500000E+01 best grid ngfft=      30      30      30
+       max ecut=  4.883263E+01
+
+ ==== FFT mesh ====
+-  FFT mesh divisions ........................    30   30   30
+-  Augmented FFT divisions ...................    31   31   30
+-  FFT algorithm .............................   312
+-  FFT cache size ............................    16
+ getmpw: optimal value of mpw= 553
+ For input ecut=  4.500000E+01 best grid ngfft=      30      30      30
+       max ecut=  4.883263E+01
+
+ ==== FFT mesh ====
+-  FFT mesh divisions ........................    30   30   30
+-  Augmented FFT divisions ...................    31   31   30
+-  FFT algorithm .............................   312
+-  FFT cache size ............................    16
+ getmpw: optimal value of mpw= 553
+ DATASET    1 : space group P1 (#  1); Bravais aP (primitive triclinic)
+
+ getdim_nloc: deduce lmnmax  =   8, lnmax  =   4,
+                      lmnmaxso=   8, lnmaxso=   4.
+memory: analysis of memory needs
+================================================================================
+ Values of the parameters that define the memory need for DATASET  1.
+     intxc =       0    ionmov =       0      iscf =      -2    lmnmax =       4
+     lnmax =       4     mgfft =      30  mpssoang =       2    mqgrid =    3001
+     natom =       2  nloc_mem =       1    nspden =       1   nspinor =       1
+    nsppol =       1      nsym =       1    n1xccc =    2501    ntypat =       1
+    occopt =       1   xclevel =       2
+-    mband =          70        mffmem =           1         mkmem =           2
+       mpw =         553          nfft =       27000          nkpt =           8
+================================================================================
+P This job should need less than                       6.512 Mbytes of memory.
+  Rough estimation (10% accuracy) of disk space for files :
+_ WF disk file :      4.727 Mbytes ; DEN or POT disk file :      0.208 Mbytes.
+================================================================================
+
+ Biggest array : cg(disk), with      1.1833 MBytes.
+ memana : allocated an array of      1.183 Mbytes, for testing purposes.
+ memana: allocated       6.512Mbytes, for testing purposes. 
+ The job will continue.
+ DATASET    2 : space group P1 (#  1); Bravais aP (primitive triclinic)
+
+ getdim_nloc: deduce lmnmax  =   8, lnmax  =   4,
+                      lmnmaxso=   8, lnmaxso=   4.
+memory: analysis of memory needs
+================================================================================
+ Values of the parameters that define the memory need for DATASET  2.
+     intxc =       0    ionmov =       0      iscf =      -2    lmnmax =       4
+     lnmax =       4     mgfft =      30  mpssoang =       2    mqgrid =    3001
+     natom =       2  nloc_mem =       1    nspden =       1   nspinor =       1
+    nsppol =       1      nsym =       1    n1xccc =    2501    ntypat =       1
+    occopt =       1   xclevel =       2
+-    mband =          60        mffmem =           1         mkmem =           2
+       mpw =         553          nfft =       27000          nkpt =           8
+================================================================================
+P This job should need less than                       6.299 Mbytes of memory.
+  Rough estimation (10% accuracy) of disk space for files :
+_ WF disk file :      4.052 Mbytes ; DEN or POT disk file :      0.208 Mbytes.
+================================================================================
+
+ Biggest array : cg(disk), with      1.0146 MBytes.
+--------------------------------------------------------------------------------
+------------- Echo of variables that govern the present computation ------------
+--------------------------------------------------------------------------------
+-
+- outvars: echo of selected default values
+-   iomode0 =  0 , fftalg0 =312 , wfoptalg0 =  0
+-
+- outvars: echo of global parameters not present in the input file
+-  max_nthreads =    0
+-
+ -outvars: echo values of preprocessed input variables --------
+ 
+ These variables are accessible in NetCDF format (gwo_OUT.nc)
+
+-          iomode           3
+            acell      1.0000000000E+00  1.0000000000E+00  1.0000000000E+00 Bohr
+              amu      1.20110000E+01
+             ecut      4.50000000E+01 Hartree
+          ecuteps1     0.00000000E+00 Hartree
+          ecuteps2     1.00000000E+01 Hartree
+          ecutwfn1     0.00000000E+00 Hartree
+          ecutwfn2     4.50000000E+01 Hartree
+-          fftalg         312
+           getwfk          -1
+             iscf          -2
+           istwfk        2    3    6    7    4    5    8    9
+              ixc          11
+           jdtset        1    2
+              kpt      0.00000000E+00  0.00000000E+00  0.00000000E+00
+                       5.00000000E-01  0.00000000E+00  0.00000000E+00
+                       0.00000000E+00  5.00000000E-01  0.00000000E+00
+                       5.00000000E-01  5.00000000E-01  0.00000000E+00
+                       0.00000000E+00  0.00000000E+00  5.00000000E-01
+                       5.00000000E-01  0.00000000E+00  5.00000000E-01
+                       0.00000000E+00  5.00000000E-01  5.00000000E-01
+                       5.00000000E-01  5.00000000E-01  5.00000000E-01
+         kptrlatt        2    0    0      0    2    0      0    0    2
+          kptrlen      9.54735576E+00
+P           mkmem           2
+            natom           2
+            nband1         70
+            nband2         60
+           nbdbuf1          7
+           nbdbuf2          6
+           ndtset           2
+            ngfft          30      30      30
+             nkpt           8
+           npweps1          0
+           npweps2        113
+           npwwfn1          0
+           npwwfn2       1067
+            nstep         150
+             nsym           1
+           ntypat           1
+        optdriver1          0
+        optdriver2          3
+          ppmodel1          1
+          ppmodel2          4
+            rprim      0.0000000000E+00  3.3755000000E+00  3.3755000000E+00
+                       3.3755000000E+00  0.0000000000E+00  3.3755000000E+00
+                       3.3755000000E+00  3.3755000000E+00  0.0000000000E+00
+          spgroup           1
+           tolwfr      1.00000000E-18
+            typat      1  1
+              wtk        0.12500    0.12500    0.12500    0.12500    0.12500    0.12500
+                         0.12500    0.12500
+           xangst      0.0000000000E+00  0.0000000000E+00  0.0000000000E+00
+                       8.9311883710E-01  8.9311883710E-01  8.9311883710E-01
+            xcart      0.0000000000E+00  0.0000000000E+00  0.0000000000E+00
+                       1.6877500000E+00  1.6877500000E+00  1.6877500000E+00
+             xred      0.0000000000E+00  0.0000000000E+00  0.0000000000E+00
+                       2.5000000000E-01  2.5000000000E-01  2.5000000000E-01
+            znucl        6.00000
+
+================================================================================
+
+ chkinp: Checking input parameters for consistency, jdtset=   1.
+
+ chkinp: Checking input parameters for consistency, jdtset=   2.
+ DATA TYPE INFORMATION: 
+ REAL:      Data type name: REAL(DP) 
+            Kind value:      8
+            Precision:      15
+            Smallest nonnegligible quantity relative to 1:  0.22204460E-015
+            Smallest positive number:                       0.22250739E-307
+            Largest representable number:                   0.17976931E+309
+ INTEGER:   Data type name: INTEGER(default) 
+            Kind value: 4
+            Bit size:   32
+            Largest representable number: 2147483647
+ LOGICAL:   Data type name: LOGICAL 
+            Kind value: 4
+ CHARACTER: Data type name: CHARACTER             Kind value: 1
+
+  ==== OpenMP parallelism is OFF ====
+ 
+  ==== Using MPI-2 specifications ==== 
+  MPI-IO support is ON
+  xmpi_tag_ub ................    268435455
+  xmpi_bsize_ch ..............            1
+  xmpi_bsize_int .............            4
+  xmpi_bsize_sp ..............            4
+  xmpi_bsize_dp ..............            8
+  xmpi_bsize_spc .............            8
+  xmpi_bsize_dpc .............           16
+  xmpio_bsize_frm ............            4
+  xmpi_address_kind ..........            8
+  xmpi_offset_kind ...........            8
+  MPI_WTICK ..................    1.0000000000000002E-006
+
+================================================================================
+== DATASET  1 ==================================================================
+-   mpi_nproc: 4, omp_nthreads: -1 (-1 if OMP is not activated)
+
+
+--- !COMMENT
+src_file: m_xgScalapack.F90
+src_line: 238
+message: |
+    xgScalapack in auto mode
+...
+
+ mkfilename: getden from: gso_DEN.nc
+
+
+ getdim_nloc: deduce lmnmax  =   8, lnmax  =   4,
+                      lmnmaxso=   8, lnmaxso=   4.
+ Exchange-correlation functional for the present dataset will be:
+  GGA: Perdew-Burke-Ernzerhof functional - ixc=11
+ Citation for XC functional:
+  J.P.Perdew, K.Burke, M.Ernzerhof, PRL 77, 3865 (1996)
+
+ Unit cell volume ucvol=  7.6920896E+01 bohr^3
+ Angles (23,13,12)=  6.00000000E+01  6.00000000E+01  6.00000000E+01 degrees
+
+ getcut: wavevector=  0.0000  0.0000  0.0000  ngfft=  30  30  30
+         ecut(hartree)=     45.000   => boxcut(ratio)=   2.08343
+- pspini: atom type   1  psp file is C.psp8
+- pspatm: opening atomic psp file    C.psp8
+- C     ONCVPSP-3.2.3.1  r_core=   1.20440   1.26326
+-  6.00000   4.00000    170503                znucl, zion, pspdat
+    8   11    1    4       600   0.00000      pspcod,pspxc,lmax,lloc,mmax,r2well
+    5.99000000000000    4.00000000000000    0.00000000000000   rchrg,fchrg,qchrg
+     nproj     2     2
+     extension_switch     1
+  valence charge (before rescaling) integrates to:    3.9929454843644803     
+  pspatm : epsatm=    4.31347020
+         --- l  ekb(1:nproj) -->
+             0    6.481548    0.385504
+             1   -4.199961   -0.877517
+ pspatm: atomic psp has been read  and splines computed
+
+   6.90155232E+01                                ecore*ucvol(ha*bohr**3)
+ ==== Info on pseudopotentials ====
+  Norm-conserving pseudopotentials
+  Number of pseudopotentials ..    1
+  Number of types of atoms   ..    1
+  Scalar calculation (no spin-orbit term)
+  Nonlocal part applied using Legendre polynomials
+  Max number of non-local projectors over l and type   2
+  Highest angular momentum +1 .......   2
+  Max number of (l,n)   components ..   4
+  Max number of (l,m,n) components ..   4
+
+ Pseudo-Core Charge Info: 
+   Number of radial points for pseudo-core charge .. 2501
+   XC core-correction treatment (optnlxccc) ........    1
+   Radius for pseudo-core charge for each type ..... 
+
+  - Atom type    1 has pseudo-core radius ..       5.9900
+
+ Info on the Q-grid used for form factors in spline form: 
+   Number of q-points for radial functions ffspl ..   3001
+   Number of q-points for vlspl ...................   3001
+   vloc is computed in Reciprocal Space
+   model core charge treated in real-space
+
+  XC functional for type 1 is 11
+  Pseudo valence available: yes
+
+ wfconv:    70 bands initialized randomly with npw=   534, for ikpt=     1
+ wfconv:    70 bands initialized randomly with npw=   552, for ikpt=     2
+ About to read data(r) from: gso_DEN.nc
+
+================================================================================
+
+          - hdr_check: checking restart file header for consistency -
+
+
+          current calculation                           restart file
+          -------------------                           ------------
+
+  calculation expects a density             |  input file contains a density
+. ABINIT  code version 10.7.0.3             |  ABINIT  code version 10.7.0.3
+. date 20260113 bantot      560 natom    2  |  date 20260113 bantot     2080 natom    2
+  nkpt       8 nsym  1 ngfft  30,  30,  30  |  nkpt     260 nsym  1 ngfft  30,  30,  30
+  ntypat  1 ecut_eff  45.0000000            |  ntypat  1 ecut_eff  45.0000000
+  usepaw  0                                 |  usepaw  0
+  usewvl  0                                 |  usewvl  0
+  rprimd:                                   |  rprimd:
+     0.0000000   3.3755000   3.3755000      |     0.0000000   3.3755000   3.3755000
+     3.3755000   0.0000000   3.3755000      |     3.3755000   0.0000000   3.3755000
+     3.3755000   3.3755000   0.0000000      |     3.3755000   3.3755000   0.0000000
+  symafm:                                   |  symafm:
+    1                                       |    1
+  symrel:                                   |  symrel:
+    1  0  0  0  1  0  0  0  1               |    1  0  0  0  1  0  0  0  1
+  typat:                                    |  typat:
+    1  1                                    |    1  1
+  so_psp  :                                 |  so_psp  :
+    1                                       |    1
+
+--- !COMMENT
+src_file: m_hdr.F90
+src_line: 4226
+message: |
+    input kptrlatt = 2 0 0 0 2 0 0 0 2  /= disk file kptrlatt = 8 0 0 0 8 0 0 0 8
+...
+
+
+--- !WARNING
+src_file: m_hdr.F90
+src_line: 4250
+message: |
+    input ival=0 not equal disk file ival=4
+...
+
+  tnons:                                    |  tnons:
+     0.0000000   0.0000000   0.0000000      |     0.0000000   0.0000000   0.0000000
+   znucl:                                   |   znucl:
+    6.00                                    |        6.00
+  pseudopotential atom type  1:             |  pseudopotential atom type  1:
+  pspso   0 pspxc  11                       |  pspso   0 pspxc  11
+  pspdat   170503 pspcod    8 zion   4.0    |  pspdat   170503 pspcod    8 zion   4.0
+  xred:                                     |  xred:
+     0.0000000   0.0000000   0.0000000      |     0.0000000   0.0000000   0.0000000
+     0.2500000   0.2500000   0.2500000      |     0.2500000   0.2500000   0.2500000
+ hdr_check:  Density/Potential file is OK for restart of calculation
+================================================================================
+ read_rhor , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+
+================================================================================
+
+ getcut: wavevector=  0.0000  0.0000  0.0000  ngfft=  30  30  30
+         ecut(hartree)=     45.000   => boxcut(ratio)=   2.08343
+
+ 1/G**2 cut-off applied in the following step : cutoff-mode = CRYSTAL
+
+ 1/G**2 cut-off applied in the following step : cutoff-mode = CRYSTAL
+
+ 1/G**2 cut-off applied in the following step : cutoff-mode = CRYSTAL
+ Max number of non-self-consistent loops: 150
+ cgwf: tolwfr_diago=    1.000000E-18
+ k-point: [ 1 / 8 ], spin: 1
+   Max resid = 5.41918E+00  (exclude nbdbuf bands). One NSCF iteration cpu-time:  0.11 [s] , wall-time:  0.12 [s]
+   Max resid = 7.38437E-02  (exclude nbdbuf bands). One NSCF iteration cpu-time:  0.09 [s] , wall-time:  0.09 [s]
+   Max resid = 4.08639E-04  (exclude nbdbuf bands). One NSCF iteration cpu-time:  0.09 [s] , wall-time:  0.09 [s]
+   Printing residuals every mod(20) iterations...
+   NSCF loop completed after 10 iterations
+ 
+ -------------------------------------------------------------------------------------------------
+ Ekinetic   = :     0.000000E+00 Ha ,    0.000000E+00 eV
+ Evext_l    = :     0.000000E+00 Ha ,    0.000000E+00 eV
+ Epsp_core  = :     8.972272E-01 Ha ,    2.441480E+01 eV
+ Ehartree   = :     0.000000E+00 Ha ,    0.000000E+00 eV
+ Exc_ks     = :    -4.336074E+00 Ha ,   -1.179906E+02 eV
+ Enn        = :    -1.276682E+01 Ha ,   -3.474027E+02 eV
+ -------------------------------------------------------------------------------------------------
+ Etot       = :    -1.620566E+01 Ha ,   -4.409785E+02 eV
+ -------------------------------------------------------------------------------------------------
+
+ fftdatar_write: About to write data to: gwo_DS1_DEN with iomode: IO_MODE_ETSF
+- Creating HDf5 file with MPI-IO support: gwo_DS1_DEN.nc
+ nctk_open_modify: Opening HDf5 file with MPI-IO support: gwo_DS1_DEN.nc
+ IO operation , wall:  0.02 [s] , cpu:  0.01 [s] <<< TIME
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000          4.70954550
+    2        2.00000          4.67162999
+- Creating HDf5 file with MPI-IO support: gwo_DS1_GSR.nc
+================================================================================
+
+ ----iterations are completed or convergence reached----
+
+
+ === Gap info ===
+  >>>> For spin  1
+   Minimum direct gap =   5.6106 [eV], located at k-point      :   0.0000  0.0000  0.0000
+   Fundamental gap    =   4.8146 [eV], Top of valence bands at :   0.0000  0.0000  0.0000
+                                       Bottom of conduction at :   0.5000  0.5000  0.0000
+ Mean square residual over all n,k,spin=   36.147E-20; max=  99.957E-20
+   0.0000  0.0000  0.0000    1  5.68626E-13 kpt; spin; max resid(k); each band:
+  8.32E-20 3.56E-19 3.05E-20 8.07E-19 3.08E-19 5.30E-19 2.87E-19 8.91E-20
+  9.28E-20 8.54E-19 3.09E-19 6.30E-20 9.29E-19 9.39E-20 3.94E-19 3.11E-20
+  6.58E-19 7.28E-19 7.89E-19 3.94E-19 2.20E-19 2.64E-19 3.14E-19 3.91E-20
+  5.32E-19 2.06E-19 1.15E-19 5.79E-19 9.78E-20 5.64E-19 7.68E-20 2.45E-19
+  1.78E-19 1.02E-19 3.17E-19 3.38E-19 7.53E-20 6.67E-19 6.56E-19 7.00E-20
+  3.87E-19 1.13E-19 5.69E-20 2.10E-19 3.12E-19 2.93E-19 7.88E-20 1.26E-19
+  2.06E-19 9.26E-19 3.19E-19 7.84E-19 4.63E-19 1.13E-19 2.86E-20 1.67E-19
+  7.70E-20 3.57E-19 6.88E-19 7.37E-19 7.62E-19 5.99E-19 4.87E-19 1.65E-18
+  7.76E-14 2.62E-14 1.09E-14 5.69E-13 1.11E-13 1.41E-14
+   0.5000  0.0000  0.0000    1  2.66975E-14 kpt; spin; max resid(k); each band:
+  5.97E-19 8.89E-19 9.90E-20 2.62E-20 3.61E-20 3.91E-19 7.72E-19 6.60E-20
+  4.51E-20 7.34E-19 6.36E-19 3.59E-19 1.45E-19 3.01E-20 3.10E-19 3.16E-20
+  6.39E-20 2.77E-20 6.74E-20 5.40E-20 8.89E-19 4.59E-20 4.33E-20 4.83E-19
+  4.94E-20 3.63E-19 1.45E-19 2.35E-19 2.20E-19 1.48E-19 5.98E-19 3.48E-19
+  6.85E-19 7.57E-19 1.16E-19 1.45E-19 3.29E-19 7.39E-19 8.17E-19 8.38E-20
+  2.31E-19 6.82E-20 2.20E-19 1.27E-19 7.09E-19 1.56E-19 1.94E-19 8.79E-19
+  2.17E-19 8.22E-20 1.56E-19 2.54E-19 5.64E-19 3.95E-19 8.20E-19 9.98E-19
+  4.69E-19 6.21E-19 3.54E-19 3.14E-19 5.32E-19 4.42E-19 8.36E-19 4.05E-19
+  9.40E-19 5.28E-19 7.14E-17 5.44E-19 5.83E-15 2.67E-14
+   0.0000  0.5000  0.0000    1  3.48392E-15 kpt; spin; max resid(k); each band:
+  7.92E-19 3.01E-19 5.52E-20 2.96E-19 5.01E-19 4.51E-19 2.19E-19 3.12E-20
+  5.66E-19 5.47E-19 2.52E-19 8.55E-20 4.13E-19 7.33E-19 5.29E-19 1.91E-19
+  5.84E-19 3.60E-20 8.15E-19 8.90E-19 1.70E-19 3.59E-20 1.14E-19 3.23E-19
+  1.67E-19 1.59E-19 6.58E-19 6.08E-20 2.59E-19 6.88E-20 5.51E-19 3.85E-19
+  5.38E-19 3.03E-19 3.33E-19 3.42E-19 2.49E-19 6.68E-19 2.42E-19 8.62E-20
+  3.01E-19 8.68E-19 2.03E-19 1.57E-19 4.45E-19 3.78E-19 5.53E-19 3.72E-19
+  2.18E-19 4.68E-19 7.45E-19 4.41E-19 3.07E-19 1.84E-19 1.74E-19 7.56E-19
+  6.55E-19 6.22E-19 3.74E-19 6.99E-19 9.65E-19 3.05E-19 5.98E-19 3.86E-19
+  1.23E-17 3.79E-19 2.46E-18 8.21E-17 2.82E-16 3.48E-15
+   0.5000  0.5000  0.0000    1  1.71481E-03 kpt; spin; max resid(k); each band:
+  2.07E-19 6.00E-19 6.96E-20 8.25E-19 3.78E-19 4.24E-19 3.09E-19 1.40E-19
+  3.25E-19 8.75E-19 8.34E-20 1.54E-19 9.79E-20 2.12E-19 6.75E-20 1.40E-19
+  2.85E-19 2.86E-19 1.38E-19 5.10E-19 6.17E-19 6.79E-19 2.84E-19 2.34E-19
+  1.76E-19 7.21E-19 2.77E-19 2.88E-19 8.31E-19 3.53E-19 6.54E-19 6.29E-20
+  9.59E-19 8.51E-20 9.52E-19 2.24E-19 1.46E-19 1.69E-19 1.68E-19 1.71E-19
+  1.20E-19 7.22E-19 2.67E-19 2.07E-19 2.16E-19 7.53E-19 1.03E-19 2.98E-19
+  1.59E-19 6.44E-20 6.47E-19 8.53E-19 2.06E-19 3.57E-19 7.52E-19 7.41E-19
+  3.36E-19 4.67E-19 2.10E-19 2.77E-19 2.27E-19 8.23E-19 1.78E-19 8.66E-19
+  6.43E-11 1.13E-08 5.23E-10 1.16E-06 5.04E-07 1.71E-03
+   0.0000  0.0000  0.5000    1  9.16855E-16 kpt; spin; max resid(k); each band:
+  4.59E-19 7.06E-19 9.74E-19 5.30E-20 7.30E-20 4.32E-19 1.34E-19 4.10E-20
+  6.94E-19 4.32E-19 7.97E-19 3.15E-19 2.02E-19 3.42E-19 7.53E-19 4.10E-20
+  3.15E-19 2.07E-19 6.57E-20 5.82E-19 9.55E-19 7.63E-19 8.75E-20 3.66E-19
+  2.68E-20 8.94E-20 3.36E-20 8.42E-20 1.49E-19 2.37E-19 1.36E-19 7.21E-20
+  3.46E-19 3.09E-19 9.26E-19 1.82E-19 1.80E-19 6.77E-19 4.57E-19 1.17E-19
+  3.69E-19 5.22E-19 2.49E-19 1.22E-19 1.76E-19 6.82E-20 2.06E-19 2.15E-19
+  2.57E-19 4.38E-20 1.96E-19 6.13E-19 4.58E-19 2.11E-19 6.66E-19 4.76E-19
+  3.92E-19 2.99E-19 8.40E-19 4.32E-19 7.39E-19 6.41E-19 7.73E-19 7.37E-19
+  1.51E-18 7.85E-19 3.31E-17 6.44E-17 4.58E-16 9.17E-16
+   0.5000  0.0000  0.5000    1  1.76457E-06 kpt; spin; max resid(k); each band:
+  2.84E-19 1.49E-19 5.34E-19 7.42E-19 9.91E-21 5.78E-19 1.03E-19 7.14E-19
+  8.65E-19 4.52E-19 7.21E-19 4.67E-19 4.60E-19 7.77E-20 8.12E-19 7.52E-19
+  5.59E-19 8.93E-20 8.18E-20 6.11E-19 1.31E-19 1.51E-19 3.62E-19 9.58E-20
+  2.01E-19 3.57E-19 1.65E-19 3.03E-19 2.96E-19 4.67E-19 3.42E-19 3.71E-19
+  3.32E-20 9.92E-20 9.90E-19 3.41E-19 1.87E-19 8.18E-20 1.79E-19 4.13E-19
+  7.54E-19 4.33E-20 3.19E-19 2.61E-19 3.13E-19 7.13E-19 6.09E-20 1.81E-19
+  4.20E-19 2.37E-19 1.86E-19 3.31E-19 3.74E-19 7.10E-19 5.57E-19 3.75E-19
+  9.68E-19 2.26E-19 4.36E-19 8.58E-19 4.32E-19 1.52E-19 4.11E-19 8.64E-19
+  4.82E-11 3.33E-10 7.81E-10 6.71E-09 1.67E-07 1.76E-06
+   0.0000  0.5000  0.5000    1  1.64267E-05 kpt; spin; max resid(k); each band:
+  9.08E-19 8.34E-19 9.84E-19 1.09E-19 9.87E-19 7.89E-19 4.63E-19 5.25E-19
+  7.11E-19 7.71E-19 9.53E-20 3.06E-19 6.54E-19 6.99E-19 5.67E-19 2.92E-19
+  7.40E-20 1.02E-19 9.07E-19 2.03E-19 7.02E-20 3.12E-19 6.89E-19 1.15E-19
+  4.63E-19 2.57E-19 3.72E-19 5.88E-19 2.72E-19 3.12E-20 4.67E-20 2.75E-20
+  2.52E-19 7.56E-20 2.07E-19 6.93E-19 1.11E-19 3.68E-20 3.82E-19 1.35E-19
+  7.95E-19 2.15E-19 8.81E-20 3.13E-19 4.95E-19 1.62E-19 9.10E-19 2.08E-19
+  8.20E-19 1.60E-19 1.43E-19 6.41E-19 4.96E-19 2.69E-19 3.44E-19 7.28E-19
+  3.24E-19 3.55E-19 2.07E-19 4.68E-19 3.26E-19 7.65E-19 5.15E-19 5.26E-19
+  7.28E-12 3.79E-10 2.33E-09 6.17E-09 3.35E-06 1.64E-05
+   0.5000  0.5000  0.5000    1  2.83802E-14 kpt; spin; max resid(k); each band:
+  3.84E-19 1.44E-19 1.03E-19 1.14E-19 6.67E-20 2.93E-20 4.86E-19 4.63E-19
+  2.92E-20 1.35E-19 2.16E-20 6.53E-20 4.09E-19 1.78E-19 2.45E-20 7.06E-20
+  2.63E-20 1.19E-19 6.64E-20 1.98E-19 3.26E-19 2.02E-20 4.66E-19 4.88E-19
+  7.48E-19 5.33E-19 2.66E-19 1.79E-19 3.98E-19 1.00E-18 1.68E-19 3.22E-19
+  2.09E-19 8.83E-20 1.11E-19 1.15E-19 4.61E-19 7.23E-20 7.03E-20 3.47E-19
+  1.91E-19 2.45E-19 1.50E-19 1.66E-19 1.84E-19 4.66E-19 7.48E-20 6.53E-20
+  1.49E-19 2.70E-19 3.90E-19 3.45E-19 4.05E-19 6.94E-19 3.73E-19 4.11E-19
+  1.34E-19 5.90E-19 4.39E-19 7.55E-19 2.59E-19 4.71E-19 8.69E-19 9.98E-19
+  4.99E-19 4.84E-18 9.16E-15 5.45E-15 1.28E-15 2.84E-14
+ In cg_ncwrite with path: gwo_DS1_WFK.nc
+ same layout --> writing WFK file: gwo_DS1_WFK.nc, with iomode: IO_MODE_ETSF, single writer: F
+Using collective IO for the CGs
+ collective ncwrite , wall:  0.08 [s] , cpu:  0.08 [s] <<< TIME
+ prteigrs : about to open file gwo_DS1_EIG
+ Eigenvalues (hartree) for nkpt=   8  k points:
+ kpt#   1, nband= 70, wtk=  0.12500, kpt=  0.0000  0.0000  0.0000 (reduced coord)
+  -0.41171    0.37562    0.37562    0.37562    0.58180    0.58180    0.58180    0.86143
+   1.08248    1.36066    1.36066    1.38895    1.38895    1.38895    1.65152    2.10589
+   2.10589    2.10589    2.87303    2.87303    2.87303    3.02847    3.02847    3.10784
+   3.10784    3.10784    3.26960    3.26960    3.26960    3.56244    4.02943    4.02943
+   4.02943    4.23356    4.23356    4.23356    4.25719    4.25719    4.25764    4.25764
+   4.39333    4.39333    4.39333    4.42405    4.42405    4.42405    4.46726    4.46726
+   4.46726    4.53529    4.74893    4.81499    4.81499    4.81499    4.84313    4.84313
+   4.84313    5.08923    5.26429    6.19701    6.19701    6.19701    6.46298    6.46298
+   6.56357    6.56357    6.56357    6.72689    7.03881    7.03881
+ kpt#   2, nband= 70, wtk=  0.12500, kpt=  0.5000  0.0000  0.0000 (reduced coord)
+  -0.20045   -0.11439    0.27273    0.27273    0.68780    0.68780    0.70009    0.95131
+   1.17777    1.26064    1.33038    1.33038    1.63488    1.63488    2.06357    2.33208
+   2.33208    2.44548    2.47234    2.47234    2.57533    2.57533    2.69422    2.76613
+   3.07451    3.07451    3.18644    3.18644    3.31468    3.43187    3.51039    3.51039
+   3.58530    3.59439    3.91811    3.91811    4.12728    4.20267    4.20267    4.25642
+   4.48237    4.54412    4.84098    4.84098    4.94524    4.94524    5.04473    5.04473
+   5.07610    5.07610    5.15193    5.27516    5.34200    5.34200    5.57780    5.60322
+   5.60322    5.87013    5.87013    5.91022    5.91022    6.05601    6.06614    6.08236
+   6.13574    6.13574    6.18844    6.18844    6.20399    6.23958
+ kpt#   3, nband= 70, wtk=  0.12500, kpt=  0.0000  0.5000  0.0000 (reduced coord)
+  -0.20045   -0.11439    0.27273    0.27273    0.68780    0.68780    0.70009    0.95131
+   1.17777    1.26064    1.33038    1.33038    1.63488    1.63488    2.06357    2.33208
+   2.33208    2.44548    2.47234    2.47234    2.57533    2.57533    2.69422    2.76613
+   3.07451    3.07451    3.18644    3.18644    3.31468    3.43187    3.51039    3.51039
+   3.58530    3.59439    3.91811    3.91811    4.12728    4.20267    4.20267    4.25642
+   4.48237    4.54412    4.84098    4.84098    4.94524    4.94524    5.04473    5.04473
+   5.07610    5.07610    5.15193    5.27516    5.34200    5.34200    5.57780    5.60322
+   5.60322    5.87013    5.87013    5.91022    5.91022    6.05601    6.06614    6.08236
+   6.13574    6.13574    6.18844    6.18844    6.20399    6.23958
+ kpt#   4, nband= 70, wtk=  0.12500, kpt=  0.5000  0.5000  0.0000 (reduced coord)
+  -0.09265   -0.09265    0.14458    0.14458    0.55255    0.55255    0.99075    0.99075
+   1.22590    1.22590    1.56835    1.56835    1.78929    1.78929    2.16664    2.16664
+   2.17044    2.17044    2.20955    2.20955    2.32587    2.32587    2.90964    2.90964
+   3.01027    3.01027    3.21611    3.21611    3.42341    3.42341    3.74199    3.74199
+   3.87134    3.87134    3.90151    3.90151    3.95474    3.95474    4.04451    4.04451
+   4.48876    4.48876    4.65373    4.65373    4.89648    4.89648    5.15169    5.15169
+   5.29014    5.29014    5.36598    5.36598    5.55897    5.55897    5.63372    5.63372
+   5.66395    5.66395    5.71388    5.71388    5.73766    5.73766    5.98678    5.98678
+   6.50789    6.50789    6.58400    6.58400    6.68784    6.68866
+ kpt#   5, nband= 70, wtk=  0.12500, kpt=  0.0000  0.0000  0.5000 (reduced coord)
+  -0.20045   -0.11439    0.27273    0.27273    0.68780    0.68780    0.70009    0.95131
+   1.17777    1.26064    1.33038    1.33038    1.63488    1.63488    2.06357    2.33208
+   2.33208    2.44548    2.47234    2.47234    2.57533    2.57533    2.69422    2.76613
+   3.07451    3.07451    3.18644    3.18644    3.31468    3.43187    3.51039    3.51039
+   3.58530    3.59439    3.91811    3.91811    4.12728    4.20267    4.20267    4.25642
+   4.48237    4.54412    4.84098    4.84098    4.94524    4.94524    5.04473    5.04473
+   5.07610    5.07610    5.15193    5.27516    5.34200    5.34200    5.57780    5.60322
+   5.60322    5.87013    5.87013    5.91022    5.91022    6.05601    6.06614    6.08236
+   6.13574    6.13574    6.18844    6.18844    6.20399    6.23958
+ kpt#   6, nband= 70, wtk=  0.12500, kpt=  0.5000  0.0000  0.5000 (reduced coord)
+  -0.09265   -0.09265    0.14458    0.14458    0.55255    0.55255    0.99075    0.99075
+   1.22590    1.22590    1.56835    1.56835    1.78929    1.78929    2.16664    2.16664
+   2.17044    2.17044    2.20955    2.20955    2.32587    2.32587    2.90964    2.90964
+   3.01027    3.01027    3.21611    3.21611    3.42341    3.42341    3.74199    3.74199
+   3.87134    3.87134    3.90151    3.90151    3.95474    3.95474    4.04451    4.04451
+   4.48876    4.48876    4.65373    4.65373    4.89648    4.89648    5.15169    5.15169
+   5.29014    5.29014    5.36598    5.36598    5.55897    5.55897    5.63372    5.63372
+   5.66395    5.66395    5.71388    5.71388    5.73766    5.73766    5.98678    5.98678
+   6.50789    6.50789    6.58400    6.58400    6.68784    6.68784
+ kpt#   7, nband= 70, wtk=  0.12500, kpt=  0.0000  0.5000  0.5000 (reduced coord)
+  -0.09265   -0.09265    0.14458    0.14458    0.55255    0.55255    0.99075    0.99075
+   1.22590    1.22590    1.56835    1.56835    1.78929    1.78929    2.16664    2.16664
+   2.17044    2.17044    2.20955    2.20955    2.32587    2.32587    2.90964    2.90964
+   3.01027    3.01027    3.21611    3.21611    3.42341    3.42341    3.74199    3.74199
+   3.87134    3.87134    3.90151    3.90151    3.95474    3.95474    4.04451    4.04451
+   4.48876    4.48876    4.65373    4.65373    4.89648    4.89648    5.15169    5.15169
+   5.29014    5.29014    5.36598    5.36598    5.55897    5.55897    5.63372    5.63372
+   5.66395    5.66395    5.71388    5.71388    5.73766    5.73766    5.98678    5.98678
+   6.50789    6.50789    6.58400    6.58400    6.68784    6.68785
+ kpt#   8, nband= 70, wtk=  0.12500, kpt=  0.5000  0.5000  0.5000 (reduced coord)
+  -0.20045   -0.11439    0.27273    0.27273    0.68780    0.68780    0.70009    0.95131
+   1.17777    1.26064    1.33038    1.33038    1.63488    1.63488    2.06357    2.33208
+   2.33208    2.44548    2.47234    2.47234    2.57533    2.57533    2.69422    2.76613
+   3.07451    3.07451    3.18644    3.18644    3.31468    3.43187    3.51039    3.51039
+   3.58530    3.59439    3.91811    3.91811    4.12728    4.20267    4.20267    4.25642
+   4.48237    4.54412    4.84098    4.84098    4.94524    4.94524    5.04473    5.04473
+   5.07610    5.07610    5.15193    5.27516    5.34200    5.34200    5.57780    5.60322
+   5.60322    5.87013    5.87013    5.91022    5.91022    6.05601    6.06614    6.08236
+   6.13574    6.13574    6.18844    6.18844    6.20399    6.23958
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.9519E-01  at reduced coord.    0.2000    0.2000    0.4333
+)Next maximum=    2.9519E-01  at reduced coord.    0.1667    0.2000    0.4333
+)     Minimum=    1.3092E-02  at reduced coord.    0.5000    0.5000    0.5000
+)Next minimum=    1.3251E-02  at reduced coord.    0.7667    0.7333    0.7333
+   Integrated=    8.0000E+00
+ dataset: 1 , wall:  1.91 [s] , cpu:  1.88 [s] <<< TIME
+
+================================================================================
+== DATASET  2 ==================================================================
+-   mpi_nproc: 4, omp_nthreads: -1 (-1 if OMP is not activated)
+
+
+--- !COMMENT
+src_file: m_xgScalapack.F90
+src_line: 238
+message: |
+    xgScalapack in auto mode
+...
+
+ mkfilename : getwfk/=0, take file _WFK from output of DATASET   1.
+
+ mkfilename: getden from: gso_DEN.nc
+
+
+ getdim_nloc: deduce lmnmax  =   8, lnmax  =   4,
+                      lmnmaxso=   8, lnmaxso=   4.
+ Exchange-correlation functional for the present dataset will be:
+  GGA: Perdew-Burke-Ernzerhof functional - ixc=11
+ Citation for XC functional:
+  J.P.Perdew, K.Burke, M.Ernzerhof, PRL 77, 3865 (1996)
+
+ SCREENING: Calculation of the susceptibility and dielectric matrices 
+
+ Based on a program developped by R.W. Godby, V. Olevano, G. Onida, and L. Reining.
+ Incorporated in ABINIT by V. Olevano, G.-M. Rignanese, and M. Torrent.
+.Using double precision arithmetic ; gwpc =  8
+
+- File: gwo_DS1_WFK does not exist but found netcdf file with similar name.
+ Unit cell volume ucvol=  7.6920896E+01 bohr^3
+ Angles (23,13,12)=  6.00000000E+01  6.00000000E+01  6.00000000E+01 degrees
+
+ getcut: wavevector=  0.0000  0.0000  0.0000  ngfft=  30  30  30
+         ecut(hartree)=     45.000   => boxcut(ratio)=   2.08343
+
+ ==== Dense FFT mesh used for densities and potentials ====
+-  FFT mesh divisions ........................    30   30   30
+-  Augmented FFT divisions ...................    31   31   30
+-  FFT algorithm .............................   312
+-  FFT cache size ............................    16
+
+ GW calculation type              =    0
+ zcut to avoid poles in chi0 [eV] =   0.100000
+
+ Reading eigenvalues from: gwo_DS1_WFK.nc , with iomode: IO_MODE_ETSF
+ wfk_read_eigenvalues_io , wall:  0.01 [s] , cpu:  0.00 [s] <<< TIME
+ wfk_read_eigenvalues , wall:  0.01 [s] , cpu:  0.00 [s] <<< TIME
+
+ Sorting g-vecs for an output of states on an unique "big" PW basis.
+ Since the number of g's to be written on file
+ was 0 or too large, it has been set to the max. value.,
+ computed from the union of the sets of G vectors for the different k-points.
+ Number of G-vectors is:  1341
+
+  ==== Info on the Cryst% object ====
+ Real(R)+Recip(G) space primitive vectors, cartesian coordinates (Bohr,Bohr^-1):
+ R(1)=  0.0000000  3.3755000  3.3755000  G(1)= -0.1481262  0.1481262  0.1481262
+ R(2)=  3.3755000  0.0000000  3.3755000  G(2)=  0.1481262 -0.1481262  0.1481262
+ R(3)=  3.3755000  3.3755000  0.0000000  G(3)=  0.1481262  0.1481262 -0.1481262
+ Unit cell volume ucvol=  7.6920896E+01 bohr^3
+ Angles (23,13,12)=  6.00000000E+01  6.00000000E+01  6.00000000E+01 degrees
+ Time-reversal symmetry is present
+ Reduced atomic positions [iatom, xred, symbol]:
+    1)    0.0000000  0.0000000  0.0000000   C
+    2)    0.2500000  0.2500000  0.2500000   C
+ ==== K-mesh for the wavefunctions ====
+ Number of points in the irreducible wedge :     8
+ Reduced coordinates and weights : 
+
+     1)     0.00000000E+00  0.00000000E+00  0.00000000E+00       0.12500
+     2)     5.00000000E-01  0.00000000E+00  0.00000000E+00       0.12500
+     3)     0.00000000E+00  5.00000000E-01  0.00000000E+00       0.12500
+     4)     5.00000000E-01  5.00000000E-01  0.00000000E+00       0.12500
+     5)     0.00000000E+00  0.00000000E+00  5.00000000E-01       0.12500
+     6)     5.00000000E-01  0.00000000E+00  5.00000000E-01       0.12500
+     7)     0.00000000E+00  5.00000000E-01  5.00000000E-01       0.12500
+     8)     5.00000000E-01  5.00000000E-01  5.00000000E-01       0.12500
+
+ Together with  1 symmetry operations and time-reversal symmetry 
+ yields     8 points in the full Brillouin Zone.
+
+
+ ==== Q-mesh for the screening function ====
+ Number of points in the irreducible wedge :     8
+ Reduced coordinates and weights : 
+
+     1)     0.00000000E+00  0.00000000E+00  0.00000000E+00       0.12500
+     2)     5.00000000E-01  0.00000000E+00  0.00000000E+00       0.12500
+     3)     0.00000000E+00  5.00000000E-01  0.00000000E+00       0.12500
+     4)     5.00000000E-01  5.00000000E-01  0.00000000E+00       0.12500
+     5)     0.00000000E+00  0.00000000E+00  5.00000000E-01       0.12500
+     6)     5.00000000E-01  0.00000000E+00  5.00000000E-01       0.12500
+     7)     0.00000000E+00  5.00000000E-01  5.00000000E-01       0.12500
+     8)     5.00000000E-01  5.00000000E-01  5.00000000E-01       0.12500
+
+ Together with  1 symmetry operations and time-reversal symmetry 
+ yields     8 points in the full Brillouin Zone.
+
+
+ Optimal value for ng0sh: [1, 1, 1]
+  Due to umklapp processes : ecutepspg0=    8.6621075337341544     
+
+ setmesh: npwwfn        =     1067; Max (m1,m2,m3)   =      7     7     7
+          npweps/npwsigx=      113; Max (mm1,mm2,mm3)=      4     4     4
+          mG0 added     =   1  1  1
+ calculated ecutwfn          =  43.311 [Ha] 
+ calculated ecutsigx/ecuteps =   8.662 [Ha]
+ using method =  2 with ecuteff =  90.711 [Ha]
+ Finding a FFT mesh compatible with all the symmetries
+ setmesh: divisor mesh 1 1 1
+ setmesh: FFT mesh size selected  =    24x   24x   24
+          total number of points  =        13824
+
+
+ vcoul_init : cutoff-mode = AUXILIARY_FUNCTION
+ q-points for optical limit:   1
+     1)      0.000010    0.000020    0.000030
+
+ ==== FFT mesh used for oscillator strengths ====
+-  FFT mesh divisions ........................    24   24   24
+-  Augmented FFT divisions ...................    25   25   24
+-  FFT algorithm .............................   312
+-  FFT cache size ............................    16
+ Top of valence:  10.2211 (eV)
+ Bottom of conduction:  15.0357 (eV)
+ Fundamental gap:  4.8146 (eV)
+
+ Fermi level: 12.6284  (eV) 
+
+ Memory needed for Fourier components u(G):      1.2 [Mb] <<< MEM
+ Storing wavefunctions in double precision as `enable_gw_dpc="no"`
+ Recompile the code with `enable_gw_dpc="no"` to halve memory requirements for the WFs
+ Memory needed for real-space u(r):     30.4 [Mb] <<< MEM
+ Memory needed for bks_tab:      0.0 [Mb] <<< MEM
+ wfd_init , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+ ==== Info on the wfd% object ====
+  Number of irreducible k-points ........ 8
+  Number of spinorial components ........ 1
+  Number of spin-density components ..... 1
+  Number of spin polarizations .......... 1
+  Plane wave cutoff energy ..............  45.0
+  Max number of G-vectors ............... 553
+  Total number of FFT points ............ 13824
+-  Number of FFT points treated by me .... 13824
+
+
+ ==== FFT mesh for wavefunctions ====
+-  FFT mesh divisions ........................    24   24   24
+-  Augmented FFT divisions ...................    25   25   24
+-  FFT algorithm .............................   312
+-  FFT cache size ............................    16
+
+P Total number of (b,k,s) states stored by this rank: 144
+P Memory allocated for Fourier components u(G):      1.2 [Mb] <<< MEM
+P Memory allocated for real-space u(r):      0.0 [Mb] <<< MEM
+P Memory needed for wfd%s datastructure:      0.0 [Mb] <<< MEM
+P Memory needed for wfd%s(0)%k datastructure:      0.0 [Mb] <<< MEM
+P Memory allocated for Kdata array:      0.0 [Mb] <<< MEM
+
+
+
+ wfd_read_wfk: Reading file: gwo_DS1_WFK.nc  with iomode: IO_MODE_ETSF , master_only: yes
+ About to read: 144  (b, k, s) states in total.
+ For spin: 1 , will read: 8  k-points out of: 8
+    Reading kpt [1/8] spin [1/1] , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+    Reading kpt [2/8] spin [1/1] , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+    Reading kpt [3/8] spin [1/1] , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+    Reading kpt [4/8] spin [1/1] , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+    Reading kpt [5/8] spin [1/1] , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+    Reading kpt [6/8] spin [1/1] , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+    Reading kpt [7/8] spin [1/1] , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+    Reading kpt [8/8] spin [1/1] , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+ WFK IO , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+
+
+ planewave contribution to nelect:    8.0000
+ Number of electrons calculated from density =    8.0000; Expected =    8.0000
+ average of density, n =  0.104003
+ r_s =    1.3191
+ omega_plasma =   31.1085 [eV]
+
+ Total charge density [el/Bohr^3]
+)     Maximum=    3.1352E-01  at reduced coord.    0.2000    0.2000    0.4333
+)     Minimum=    1.0213E-02  at reduced coord.    0.5000    0.5000    0.5000
+   Integrated=    8.0000E+00
+
+ 1/G**2 cut-off applied in the following step : cutoff-mode = CRYSTAL
+
+ calculating chi0 at frequencies [eV] :
+  1    0.000000E+00    0.000000E+00
+  2    0.000000E+00    3.110845E+01
+ Memory required for chi0 matrix=          0.4 [Mb].
+
+
+--------------------------------------------------------------------------------
+  q-point number  1        q = ( 0.000000, 0.000000, 0.000000) [r.l.u.]
+--------------------------------------------------------------------------------
+ Q-points for long wave-length limit. #   1
+     1)      0.000010    0.000020    0.000030
+
+ Using spectral method for the imaginary part =  0
+ Using symmetries to sum only over the IBZ_q  =  1
+ Using faster algorithm based on time reversal symmetry.
+ Memory needed for bbp_ks_distrb: 0.1  [Mb] <<< MEM
+ Will sum 448 (b,b',k,s) states in chi0q0.
+ Calculating chi0(q=(0,0,0),omega,G,G")
+
+ ==== Little Group Info ==== 
+  External point: [ 0.0000E+00,  0.0000E+00,  0.0000E+00]
+  Number of points in the IBZ defined by little group:  8/8
+  Number of operations in the little group: 2/1
+  No time-reversal symmetry with zero umklapp:  1
+  No time-reversal symmetry with non-zero umklapp:  0
+
+  time-reversal symmetry with zero umklapp:  1
+  time-reversal symmetry with non-zero umklapp:  0
+
+ Calculation status: 8  k-points to be completed
+ chi0q0: ik_bz: 1/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0q0: ik_bz: 2/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0q0: ik_bz: 3/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0q0: ik_bz: 4/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0q0: ik_bz: 5/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ ...
+cchi0q0 , wall:  0.10 [s] , cpu:  0.10 [s] <<< TIME
+  chi0(G,G') at the    1 th omega   0.0000   0.0000 [eV]
+  chi0(q =  1, omega =   1, G,G')
+       1       2       3       4       5       6       7       8       9
+    1  -0.000   0.000  -0.000  -0.000   0.000  -0.000  -0.000   0.000   0.000
+        0.000   0.000   0.000  -0.000  -0.000  -0.000   0.000  -0.000   0.000
+
+    2   0.000  -9.285   0.000  -1.886  -0.000  -1.886  -0.000  -0.000  -1.887
+       -0.000   0.000  -4.068   0.000  -1.542   0.000  -1.542  -1.542   0.000
+
+    3  -0.000   0.000  -9.285  -0.000  -1.886  -0.000  -1.887  -1.886  -0.000
+       -0.000   4.068   0.000   1.542  -0.000   1.542  -0.000  -0.000   1.542
+
+    4  -0.000  -1.886  -0.000  -9.285   0.000  -1.887  -0.000  -0.000  -1.886
+        0.000  -0.000  -1.542   0.000  -4.067   0.000  -1.542  -1.542   0.000
+
+    5   0.000  -0.000  -1.886   0.000  -9.285  -0.000  -1.886  -1.887  -0.000
+        0.000   1.542   0.000   4.067   0.000   1.542  -0.000  -0.000   1.542
+
+    6  -0.000  -1.886  -0.000  -1.887  -0.000  -9.285  -0.000   0.000  -1.886
+        0.000  -0.000  -1.542  -0.000  -1.542   0.000  -1.542  -4.067   0.000
+
+    7  -0.000  -0.000  -1.887  -0.000  -1.886  -0.000  -9.285  -1.886   0.000
+       -0.000   1.542   0.000   1.542   0.000   1.542   0.000   0.000   4.067
+
+    8   0.000  -0.000  -1.886  -0.000  -1.887   0.000  -1.886  -9.285  -0.000
+        0.000   1.542   0.000   1.542   0.000   4.067  -0.000   0.000   1.542
+
+    9   0.000  -1.887  -0.000  -1.886  -0.000  -1.886   0.000  -0.000  -9.285
+       -0.000  -0.000  -1.542  -0.000  -1.542  -0.000  -4.067  -1.542   0.000
+
+  chi0(G,G') at the    2 th omega   0.0000  31.1085 [eV]
+  chi0(q =  1, omega =   2, G,G')
+       1       2       3       4       5       6       7       8       9
+    1  -0.000   0.000  -0.000  -0.000   0.000  -0.000  -0.000   0.000   0.000
+        0.000   0.000   0.000  -0.000  -0.000  -0.000   0.000  -0.000   0.000
+
+    2   0.000  -4.007   0.000  -0.349  -0.000  -0.349  -0.000  -0.000  -0.350
+       -0.000   0.000  -0.704  -0.000  -0.203   0.000  -0.203  -0.203   0.000
+
+    3  -0.000   0.000  -4.007  -0.000  -0.349  -0.000  -0.350  -0.349  -0.000
+       -0.000   0.704   0.000   0.203   0.000   0.203  -0.000  -0.000   0.203
+
+    4  -0.000  -0.349  -0.000  -4.007   0.000  -0.350  -0.000  -0.000  -0.349
+        0.000   0.000  -0.203   0.000  -0.704   0.000  -0.203  -0.203   0.000
+
+    5   0.000  -0.000  -0.349   0.000  -4.007  -0.000  -0.349  -0.350  -0.000
+        0.000   0.203  -0.000   0.704   0.000   0.203  -0.000  -0.000   0.203
+
+    6  -0.000  -0.349  -0.000  -0.350  -0.000  -4.007  -0.000   0.000  -0.349
+        0.000  -0.000  -0.203  -0.000  -0.203   0.000  -0.203  -0.704   0.000
+
+    7  -0.000  -0.000  -0.350  -0.000  -0.349  -0.000  -4.007  -0.349   0.000
+       -0.000   0.203   0.000   0.203   0.000   0.203   0.000   0.000   0.704
+
+    8   0.000  -0.000  -0.349  -0.000  -0.350   0.000  -0.349  -4.007  -0.000
+        0.000   0.203   0.000   0.203   0.000   0.704  -0.000   0.000   0.203
+
+    9   0.000  -0.350  -0.000  -0.349  -0.000  -0.349   0.000  -0.000  -4.007
+       -0.000  -0.000  -0.203  -0.000  -0.203  -0.000  -0.704  -0.203   0.000
+
+ Analyzing long wavelength limit for several q
+ make_epsm1_driver , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+ For q-point:  0.000010 0.000020 0.000030
+  dielectric constant =  14.3988
+  dielectric constant without local fields =  16.0522
+
+  Average fulfillment of the sum rule on Im[epsilon] for q-point    1 :     87.01  [%]
+- Creating HDf5 file with MPI-IO support: gwo_DS2_SCR.nc
+
+
+--------------------------------------------------------------------------------
+  q-point number  2        q = ( 0.500000, 0.000000, 0.000000) [r.l.u.]
+--------------------------------------------------------------------------------
+ Using spectral method for the imaginary part =  0
+ Using symmetries to sum only over the IBZ_q  =  1
+ Using faster algorithm based on time reversal symmetry.
+ Memory needed for bbp_ks_distrb: 0.1  [Mb] <<< MEM
+ Will sum 448 (b,b',k,s) states in chi0.
+ Calculating chi0(q,omega,G,G")
+
+ ==== Little Group Info ==== 
+  External point: [ 5.0000E-01,  0.0000E+00,  0.0000E+00]
+  Number of points in the IBZ defined by little group:  8/8
+  Number of operations in the little group: 1/1
+  No time-reversal symmetry with zero umklapp:  1
+  No time-reversal symmetry with non-zero umklapp:  0
+
+  time-reversal symmetry with zero umklapp:  0
+  time-reversal symmetry with non-zero umklapp:  0
+
+ Calculation status: 8 k-points to be completed
+ chi0: ik_bz: 1/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 2/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 3/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 4/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 5/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ ...
+cchi0 , wall:  0.05 [s] , cpu:  0.05 [s] <<< TIME
+  chi0(G,G') at the    1 th omega   0.0000   0.0000 [eV]
+  chi0(q =  2, omega =   1, G,G')
+       1       2       3       4       5       6       7       8       9
+    1  -6.379  -1.155   1.233  -1.435  -1.229  -1.435  -1.229  -1.229  -1.435
+        0.000  -1.155  -1.233  -1.435   1.229  -1.435   1.229   1.229  -1.435
+
+    2  -1.155  -7.840  -0.000  -1.254  -0.000  -1.254  -0.000  -0.000  -1.254
+        1.155   0.000  -2.903   0.000  -0.709   0.000  -0.709  -0.709   0.000
+
+    3   1.233  -0.000  -6.379  -0.000  -0.685  -0.000  -0.685  -0.685  -0.000
+        1.233   2.903   0.000   0.857   0.000   0.857   0.000   0.000   0.857
+
+    4  -1.435  -1.254  -0.000  -9.929   0.000  -1.680   0.000   0.000  -1.680
+        1.435  -0.000  -0.857   0.000  -2.021   0.000  -0.471  -0.471   0.000
+
+    5  -1.229  -0.000  -0.685   0.000  -8.508   0.000  -1.319  -1.320   0.000
+       -1.229   0.709  -0.000   2.021   0.000   0.471  -0.000  -0.000   0.471
+
+    6  -1.435  -1.254  -0.000  -1.680   0.000  -9.929   0.000   0.000  -1.680
+        1.435  -0.000  -0.857  -0.000  -0.471   0.000  -0.471  -2.021  -0.000
+
+    7  -1.229  -0.000  -0.685   0.000  -1.319   0.000  -8.507  -1.319   0.000
+       -1.229   0.709  -0.000   0.471   0.000   0.471   0.000  -0.000   2.021
+
+    8  -1.229  -0.000  -0.685   0.000  -1.320   0.000  -1.319  -8.509   0.000
+       -1.229   0.709  -0.000   0.471   0.000   2.021   0.000   0.000   0.471
+
+    9  -1.435  -1.254  -0.000  -1.680   0.000  -1.680   0.000   0.000  -9.929
+        1.435  -0.000  -0.857  -0.000  -0.471   0.000  -2.021  -0.471   0.000
+
+  chi0(G,G') at the    2 th omega   0.0000  31.1085 [eV]
+  chi0(q =  2, omega =   2, G,G')
+       1       2       3       4       5       6       7       8       9
+    1  -1.918  -0.479   0.256  -0.276  -0.412  -0.276  -0.412  -0.412  -0.276
+        0.000  -0.479  -0.256  -0.276   0.412  -0.276   0.412   0.412  -0.276
+
+    2  -0.479  -4.085  -0.000  -0.309  -0.000  -0.309  -0.000  -0.000  -0.309
+        0.479   0.000  -0.491   0.000  -0.138   0.000  -0.139  -0.139   0.000
+
+    3   0.256  -0.000  -1.918  -0.000  -0.231  -0.000  -0.231  -0.231  -0.000
+        0.256   0.491   0.000   0.098   0.000   0.098   0.000   0.000   0.098
+
+    4  -0.276  -0.309  -0.000  -3.964   0.000  -0.411  -0.000  -0.000  -0.411
+        0.276  -0.000  -0.098   0.000  -0.427   0.000  -0.093  -0.093   0.000
+
+    5  -0.412  -0.000  -0.231   0.000  -4.309  -0.000  -0.349  -0.351  -0.000
+       -0.412   0.138  -0.000   0.427   0.000   0.093   0.000  -0.000   0.093
+
+    6  -0.276  -0.309  -0.000  -0.411  -0.000  -3.964  -0.000  -0.000  -0.411
+        0.276  -0.000  -0.098  -0.000  -0.093   0.000  -0.093  -0.427  -0.000
+
+    7  -0.412  -0.000  -0.231  -0.000  -0.349  -0.000  -4.308  -0.350   0.000
+       -0.412   0.139  -0.000   0.093  -0.000   0.093   0.000  -0.000   0.427
+
+    8  -0.412  -0.000  -0.231  -0.000  -0.351  -0.000  -0.350  -4.310  -0.000
+       -0.412   0.139  -0.000   0.093   0.000   0.427   0.000   0.000   0.093
+
+    9  -0.276  -0.309  -0.000  -0.411  -0.000  -0.411   0.000  -0.000  -3.964
+        0.276  -0.000  -0.098  -0.000  -0.093   0.000  -0.427  -0.093   0.000
+
+ make_epsm1_driver , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+  Average fulfillment of the sum rule on Im[epsilon] for q-point    2 :     92.57  [%]
+
+
+--------------------------------------------------------------------------------
+  q-point number  3        q = ( 0.000000, 0.500000, 0.000000) [r.l.u.]
+--------------------------------------------------------------------------------
+ Using spectral method for the imaginary part =  0
+ Using symmetries to sum only over the IBZ_q  =  1
+ Using faster algorithm based on time reversal symmetry.
+ Memory needed for bbp_ks_distrb: 0.1  [Mb] <<< MEM
+ Will sum 448 (b,b',k,s) states in chi0.
+ Calculating chi0(q,omega,G,G")
+
+ ==== Little Group Info ==== 
+  External point: [ 0.0000E+00,  5.0000E-01,  0.0000E+00]
+  Number of points in the IBZ defined by little group:  8/8
+  Number of operations in the little group: 1/1
+  No time-reversal symmetry with zero umklapp:  1
+  No time-reversal symmetry with non-zero umklapp:  0
+
+  time-reversal symmetry with zero umklapp:  0
+  time-reversal symmetry with non-zero umklapp:  0
+
+ Calculation status: 8 k-points to be completed
+ chi0: ik_bz: 1/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 2/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 3/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 4/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 5/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ ...
+cchi0 , wall:  0.05 [s] , cpu:  0.05 [s] <<< TIME
+  chi0(G,G') at the    1 th omega   0.0000   0.0000 [eV]
+  chi0(q =  3, omega =   1, G,G')
+       1       2       3       4       5       6       7       8       9
+    1  -6.379  -1.435  -1.229  -1.155   1.233  -1.435  -1.229  -1.229  -1.435
+        0.000  -1.435   1.229  -1.155  -1.233  -1.435   1.229   1.229  -1.435
+
+    2  -1.435  -9.929   0.000  -1.255  -0.000  -1.680   0.000   0.000  -1.680
+        1.435   0.000  -2.021  -0.000  -0.857   0.000  -0.471  -0.471   0.000
+
+    3  -1.229   0.000  -8.507  -0.000  -0.685   0.000  -1.319  -1.319   0.000
+       -1.229   2.021   0.000   0.708  -0.000   0.471  -0.000  -0.000   0.471
+
+    4  -1.155  -1.255  -0.000  -7.838  -0.000  -1.255  -0.000  -0.000  -1.255
+        1.155   0.000  -0.708   0.000  -2.902   0.000  -0.709  -0.710   0.000
+
+    5   1.233  -0.000  -0.685  -0.000  -6.379  -0.000  -0.685  -0.685  -0.000
+        1.233   0.857   0.000   2.902   0.000   0.857   0.000   0.000   0.857
+
+    6  -1.435  -1.680   0.000  -1.255  -0.000  -9.929   0.000   0.000  -1.680
+        1.435  -0.000  -0.471  -0.000  -0.857   0.000  -0.471  -2.021  -0.000
+
+    7  -1.229   0.000  -1.319  -0.000  -0.685   0.000  -8.508  -1.320   0.000
+       -1.229   0.471   0.000   0.709  -0.000   0.471   0.000  -0.000   2.021
+
+    8  -1.229   0.000  -1.319  -0.000  -0.685   0.000  -1.320  -8.509   0.000
+       -1.229   0.471   0.000   0.710  -0.000   2.021   0.000   0.000   0.471
+
+    9  -1.435  -1.680   0.000  -1.255  -0.000  -1.680   0.000   0.000  -9.929
+        1.435  -0.000  -0.471  -0.000  -0.857   0.000  -2.021  -0.471   0.000
+
+  chi0(G,G') at the    2 th omega   0.0000  31.1085 [eV]
+  chi0(q =  3, omega =   2, G,G')
+       1       2       3       4       5       6       7       8       9
+    1  -1.918  -0.276  -0.412  -0.479   0.256  -0.276  -0.412  -0.412  -0.276
+        0.000  -0.276   0.412  -0.479  -0.256  -0.276   0.412   0.412  -0.276
+
+    2  -0.276  -3.964   0.000  -0.309  -0.000  -0.411  -0.000  -0.000  -0.411
+        0.276   0.000  -0.427  -0.000  -0.098   0.000  -0.093  -0.093   0.000
+
+    3  -0.412   0.000  -4.308  -0.000  -0.231  -0.000  -0.349  -0.349  -0.000
+       -0.412   0.427   0.000   0.138  -0.000   0.093  -0.000  -0.000   0.093
+
+    4  -0.479  -0.309  -0.000  -4.083  -0.000  -0.309  -0.000  -0.000  -0.309
+        0.479   0.000  -0.138   0.000  -0.491   0.000  -0.139  -0.139   0.000
+
+    5   0.256  -0.000  -0.231  -0.000  -1.918  -0.000  -0.231  -0.231  -0.000
+        0.256   0.098   0.000   0.491   0.000   0.098   0.000   0.000   0.098
+
+    6  -0.276  -0.411  -0.000  -0.309  -0.000  -3.964  -0.000  -0.000  -0.411
+        0.276  -0.000  -0.093  -0.000  -0.098   0.000  -0.093  -0.427  -0.000
+
+    7  -0.412  -0.000  -0.349  -0.000  -0.231  -0.000  -4.309  -0.350   0.000
+       -0.412   0.093   0.000   0.139  -0.000   0.093   0.000   0.000   0.427
+
+    8  -0.412  -0.000  -0.349  -0.000  -0.231  -0.000  -0.350  -4.309  -0.000
+       -0.412   0.093   0.000   0.139  -0.000   0.427  -0.000   0.000   0.093
+
+    9  -0.276  -0.411  -0.000  -0.309  -0.000  -0.411   0.000  -0.000  -3.964
+        0.276  -0.000  -0.093  -0.000  -0.098   0.000  -0.427  -0.093   0.000
+
+ make_epsm1_driver , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+  Average fulfillment of the sum rule on Im[epsilon] for q-point    3 :     92.57  [%]
+
+
+--------------------------------------------------------------------------------
+  q-point number  4        q = ( 0.500000, 0.500000, 0.000000) [r.l.u.]
+--------------------------------------------------------------------------------
+ Using spectral method for the imaginary part =  0
+ Using symmetries to sum only over the IBZ_q  =  1
+ Using faster algorithm based on time reversal symmetry.
+ Memory needed for bbp_ks_distrb: 0.1  [Mb] <<< MEM
+ Will sum 448 (b,b',k,s) states in chi0.
+ Calculating chi0(q,omega,G,G")
+
+ ==== Little Group Info ==== 
+  External point: [ 5.0000E-01,  5.0000E-01,  0.0000E+00]
+  Number of points in the IBZ defined by little group:  8/8
+  Number of operations in the little group: 1/1
+  No time-reversal symmetry with zero umklapp:  1
+  No time-reversal symmetry with non-zero umklapp:  0
+
+  time-reversal symmetry with zero umklapp:  0
+  time-reversal symmetry with non-zero umklapp:  0
+
+ Calculation status: 8 k-points to be completed
+ chi0: ik_bz: 1/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 2/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 3/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 4/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 5/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ ...
+cchi0 , wall:  0.05 [s] , cpu:  0.05 [s] <<< TIME
+  chi0(G,G') at the    1 th omega   0.0000   0.0000 [eV]
+  chi0(q =  4, omega =   1, G,G')
+       1       2       3       4       5       6       7       8       9
+    1  -8.387  -1.711  -1.042  -1.711  -1.042  -1.042  -1.711  -1.711  -1.042
+        0.000  -1.711   1.042  -1.711   1.042  -1.042   1.711   1.711  -1.042
+
+    2  -1.711  -8.131   0.000  -1.278   0.000  -1.180  -0.000  -0.000  -1.180
+        1.711   0.000  -1.694   0.000  -0.457   0.000  -0.307  -0.307   0.000
+
+    3  -1.042   0.000  -8.978   0.000  -0.092   0.000  -1.180  -1.180   0.000
+       -1.042   1.694   0.000   0.457   0.000  -0.000   0.000   0.000   0.000
+
+    4  -1.711  -1.278   0.000  -8.133   0.000  -1.180  -0.000  -0.000  -1.180
+        1.711  -0.000  -0.457   0.000  -1.694   0.000  -0.307  -0.308   0.000
+
+    5  -1.042   0.000  -0.092   0.000  -8.978   0.000  -1.180  -1.180   0.000
+       -1.042   0.457  -0.000   1.694   0.000  -0.000   0.000   0.000   0.000
+
+    6  -1.042  -1.180   0.000  -1.180   0.000  -8.978   0.000   0.000  -0.092
+        1.042  -0.000   0.000  -0.000   0.000   0.000  -0.458  -1.694   0.000
+
+    7  -1.711  -0.000  -1.180  -0.000  -1.180   0.000  -8.129  -1.281   0.000
+       -1.711   0.307  -0.000   0.307  -0.000   0.458   0.000  -0.000   1.693
+
+    8  -1.711  -0.000  -1.180  -0.000  -1.180   0.000  -1.281  -8.132   0.000
+       -1.711   0.307  -0.000   0.308  -0.000   1.694   0.000   0.000   0.457
+
+    9  -1.042  -1.180   0.000  -1.180   0.000  -0.092   0.000   0.000  -8.978
+        1.042  -0.000  -0.000  -0.000  -0.000  -0.000  -1.693  -0.457   0.000
+
+  chi0(G,G') at the    2 th omega   0.0000  31.1085 [eV]
+  chi0(q =  4, omega =   2, G,G')
+       1       2       3       4       5       6       7       8       9
+    1  -2.405  -0.529  -0.218  -0.529  -0.218  -0.218  -0.529  -0.529  -0.218
+        0.000  -0.529   0.218  -0.529   0.218  -0.218   0.529   0.529  -0.218
+
+    2  -0.529  -4.221   0.000  -0.310  -0.000  -0.334  -0.000  -0.000  -0.334
+        0.529   0.000  -0.362   0.000  -0.089   0.000  -0.105  -0.105   0.000
+
+    3  -0.218   0.000  -3.483  -0.000  -0.248  -0.000  -0.334  -0.334  -0.000
+       -0.218   0.362   0.000   0.088   0.000  -0.000   0.000   0.000   0.000
+
+    4  -0.529  -0.310  -0.000  -4.223   0.000  -0.334  -0.000  -0.000  -0.334
+        0.529  -0.000  -0.088   0.000  -0.362   0.000  -0.105  -0.106   0.000
+
+    5  -0.218  -0.000  -0.248   0.000  -3.483  -0.000  -0.334  -0.334  -0.000
+       -0.218   0.089  -0.000   0.362   0.000  -0.000   0.000   0.000   0.000
+
+    6  -0.218  -0.334  -0.000  -0.334  -0.000  -3.483  -0.000  -0.000  -0.248
+        0.218  -0.000   0.000  -0.000   0.000   0.000  -0.089  -0.362   0.000
+
+    7  -0.529  -0.000  -0.334  -0.000  -0.334  -0.000  -4.219  -0.313   0.000
+       -0.529   0.105  -0.000   0.105  -0.000   0.089   0.000  -0.000   0.362
+
+    8  -0.529  -0.000  -0.334  -0.000  -0.334  -0.000  -0.313  -4.222  -0.000
+       -0.529   0.105  -0.000   0.106  -0.000   0.362   0.000   0.000   0.089
+
+    9  -0.218  -0.334  -0.000  -0.334  -0.000  -0.248   0.000  -0.000  -3.483
+        0.218  -0.000  -0.000  -0.000  -0.000  -0.000  -0.362  -0.089   0.000
+
+ make_epsm1_driver , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+  Average fulfillment of the sum rule on Im[epsilon] for q-point    4 :     92.15  [%]
+
+
+--------------------------------------------------------------------------------
+  q-point number  5        q = ( 0.000000, 0.000000, 0.500000) [r.l.u.]
+--------------------------------------------------------------------------------
+ Using spectral method for the imaginary part =  0
+ Using symmetries to sum only over the IBZ_q  =  1
+ Using faster algorithm based on time reversal symmetry.
+ Memory needed for bbp_ks_distrb: 0.1  [Mb] <<< MEM
+ Will sum 448 (b,b',k,s) states in chi0.
+ Calculating chi0(q,omega,G,G")
+
+ ==== Little Group Info ==== 
+  External point: [ 0.0000E+00,  0.0000E+00,  5.0000E-01]
+  Number of points in the IBZ defined by little group:  8/8
+  Number of operations in the little group: 1/1
+  No time-reversal symmetry with zero umklapp:  1
+  No time-reversal symmetry with non-zero umklapp:  0
+
+  time-reversal symmetry with zero umklapp:  0
+  time-reversal symmetry with non-zero umklapp:  0
+
+ Calculation status: 8 k-points to be completed
+ chi0: ik_bz: 1/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 2/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 3/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 4/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 5/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ ...
+cchi0 , wall:  0.05 [s] , cpu:  0.05 [s] <<< TIME
+  chi0(G,G') at the    1 th omega   0.0000   0.0000 [eV]
+  chi0(q =  5, omega =   1, G,G')
+       1       2       3       4       5       6       7       8       9
+    1  -6.379  -1.435  -1.229  -1.435  -1.229  -1.155  -1.229   1.233  -1.435
+        0.000  -1.435   1.229  -1.435   1.229  -1.155   1.229  -1.233  -1.435
+
+    2  -1.435  -9.929   0.000  -1.680   0.000  -1.255   0.000  -0.000  -1.680
+        1.435   0.000  -2.021  -0.000  -0.471  -0.000  -0.471  -0.857   0.000
+
+    3  -1.229   0.000  -8.507   0.000  -1.318  -0.000  -1.320  -0.685   0.000
+       -1.229   2.021   0.000   0.471  -0.000   0.709  -0.000  -0.000   0.471
+
+    4  -1.435  -1.680   0.000  -9.929   0.000  -1.255   0.000  -0.000  -1.680
+        1.435   0.000  -0.471   0.000  -2.021  -0.000  -0.471  -0.857  -0.000
+
+    5  -1.229   0.000  -1.318   0.000  -8.508  -0.000  -1.320  -0.685   0.000
+       -1.229   0.471   0.000   2.021   0.000   0.709   0.000  -0.000   0.471
+
+    6  -1.155  -1.255  -0.000  -1.255  -0.000  -7.835  -0.000  -0.000  -1.255
+        1.155   0.000  -0.709   0.000  -0.709   0.000  -0.709  -2.902   0.000
+
+    7  -1.229   0.000  -1.320   0.000  -1.320  -0.000  -8.509  -0.685   0.000
+       -1.229   0.471   0.000   0.471  -0.000   0.709   0.000  -0.000   2.021
+
+    8   1.233  -0.000  -0.685  -0.000  -0.685  -0.000  -0.685  -6.379  -0.000
+        1.233   0.857   0.000   0.857   0.000   2.902   0.000   0.000   0.857
+
+    9  -1.435  -1.680   0.000  -1.680   0.000  -1.255   0.000  -0.000  -9.929
+        1.435  -0.000  -0.471   0.000  -0.471  -0.000  -2.021  -0.857   0.000
+
+  chi0(G,G') at the    2 th omega   0.0000  31.1085 [eV]
+  chi0(q =  5, omega =   2, G,G')
+       1       2       3       4       5       6       7       8       9
+    1  -1.918  -0.276  -0.412  -0.276  -0.412  -0.479  -0.412   0.256  -0.276
+        0.000  -0.276   0.412  -0.276   0.412  -0.479   0.412  -0.256  -0.276
+
+    2  -0.276  -3.964   0.000  -0.411  -0.000  -0.309  -0.000  -0.000  -0.411
+        0.276   0.000  -0.427  -0.000  -0.093  -0.000  -0.093  -0.098   0.000
+
+    3  -0.412   0.000  -4.308  -0.000  -0.349  -0.000  -0.350  -0.231  -0.000
+       -0.412   0.427   0.000   0.093   0.000   0.138  -0.000  -0.000   0.093
+
+    4  -0.276  -0.411  -0.000  -3.964   0.000  -0.310  -0.000  -0.000  -0.411
+        0.276   0.000  -0.093   0.000  -0.427  -0.000  -0.093  -0.098   0.000
+
+    5  -0.412  -0.000  -0.349   0.000  -4.309  -0.000  -0.350  -0.231  -0.000
+       -0.412   0.093  -0.000   0.427   0.000   0.139  -0.000  -0.000   0.093
+
+    6  -0.479  -0.309  -0.000  -0.310  -0.000  -4.081  -0.000  -0.000  -0.309
+        0.479   0.000  -0.138   0.000  -0.139   0.000  -0.139  -0.490   0.000
+
+    7  -0.412  -0.000  -0.350  -0.000  -0.350  -0.000  -4.310  -0.231   0.000
+       -0.412   0.093   0.000   0.093   0.000   0.139   0.000  -0.000   0.427
+
+    8   0.256  -0.000  -0.231  -0.000  -0.231  -0.000  -0.231  -1.918  -0.000
+        0.256   0.098   0.000   0.098   0.000   0.490   0.000   0.000   0.098
+
+    9  -0.276  -0.411  -0.000  -0.411  -0.000  -0.309   0.000  -0.000  -3.964
+        0.276  -0.000  -0.093  -0.000  -0.093  -0.000  -0.427  -0.098   0.000
+
+ make_epsm1_driver , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+  Average fulfillment of the sum rule on Im[epsilon] for q-point    5 :     92.57  [%]
+
+
+--------------------------------------------------------------------------------
+  q-point number  6        q = ( 0.500000, 0.000000, 0.500000) [r.l.u.]
+--------------------------------------------------------------------------------
+ Using spectral method for the imaginary part =  0
+ Using symmetries to sum only over the IBZ_q  =  1
+ Using faster algorithm based on time reversal symmetry.
+ Memory needed for bbp_ks_distrb: 0.1  [Mb] <<< MEM
+ Will sum 448 (b,b',k,s) states in chi0.
+ Calculating chi0(q,omega,G,G")
+
+ ==== Little Group Info ==== 
+  External point: [ 5.0000E-01,  0.0000E+00,  5.0000E-01]
+  Number of points in the IBZ defined by little group:  8/8
+  Number of operations in the little group: 1/1
+  No time-reversal symmetry with zero umklapp:  1
+  No time-reversal symmetry with non-zero umklapp:  0
+
+  time-reversal symmetry with zero umklapp:  0
+  time-reversal symmetry with non-zero umklapp:  0
+
+ Calculation status: 8 k-points to be completed
+ chi0: ik_bz: 1/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 2/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 3/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 4/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 5/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ ...
+cchi0 , wall:  0.06 [s] , cpu:  0.06 [s] <<< TIME
+  chi0(G,G') at the    1 th omega   0.0000   0.0000 [eV]
+  chi0(q =  6, omega =   1, G,G')
+       1       2       3       4       5       6       7       8       9
+    1  -8.387  -1.711  -1.042  -1.042  -1.711  -1.711  -1.711  -1.042  -1.042
+        0.000  -1.711   1.042  -1.042   1.711  -1.711   1.711   1.042  -1.042
+
+    2  -1.711  -8.128   0.000  -1.180  -0.000  -1.280  -0.000   0.000  -1.180
+        1.711   0.000  -1.694   0.000  -0.307   0.000  -0.307  -0.457   0.000
+
+    3  -1.042   0.000  -8.978   0.000  -1.180   0.000  -1.180  -0.092   0.000
+       -1.042   1.694   0.000   0.000   0.000   0.457   0.000  -0.000   0.000
+
+    4  -1.042  -1.180   0.000  -8.978   0.000  -1.180   0.000   0.000  -0.092
+        1.042  -0.000  -0.000   0.000  -1.694  -0.000  -0.457   0.000   0.000
+
+    5  -1.711  -0.000  -1.180   0.000  -8.131  -0.000  -1.280  -1.180   0.000
+       -1.711   0.307  -0.000   1.694   0.000   0.308  -0.000  -0.000   0.457
+
+    6  -1.711  -1.280   0.000  -1.180  -0.000  -8.134  -0.000   0.000  -1.180
+        1.711  -0.000  -0.457   0.000  -0.308   0.000  -0.308  -1.694   0.000
+
+    7  -1.711  -0.000  -1.180   0.000  -1.280  -0.000  -8.131  -1.180   0.000
+       -1.711   0.307  -0.000   0.457   0.000   0.308   0.000  -0.000   1.694
+
+    8  -1.042   0.000  -0.092   0.000  -1.180   0.000  -1.180  -8.978   0.000
+       -1.042   0.457   0.000  -0.000   0.000   1.694   0.000   0.000  -0.000
+
+    9  -1.042  -1.180   0.000  -0.092   0.000  -1.180   0.000   0.000  -8.978
+        1.042  -0.000  -0.000  -0.000  -0.457  -0.000  -1.694   0.000   0.000
+
+  chi0(G,G') at the    2 th omega   0.0000  31.1085 [eV]
+  chi0(q =  6, omega =   2, G,G')
+       1       2       3       4       5       6       7       8       9
+    1  -2.405  -0.529  -0.218  -0.218  -0.529  -0.529  -0.529  -0.218  -0.218
+        0.000  -0.529   0.218  -0.218   0.529  -0.529   0.529   0.218  -0.218
+
+    2  -0.529  -4.218   0.000  -0.334  -0.000  -0.312  -0.000  -0.000  -0.334
+        0.529   0.000  -0.362   0.000  -0.105   0.000  -0.105  -0.089   0.000
+
+    3  -0.218   0.000  -3.483  -0.000  -0.334  -0.000  -0.334  -0.248  -0.000
+       -0.218   0.362   0.000   0.000   0.000   0.089   0.000  -0.000   0.000
+
+    4  -0.218  -0.334  -0.000  -3.483   0.000  -0.334  -0.000  -0.000  -0.248
+        0.218  -0.000  -0.000   0.000  -0.362  -0.000  -0.089   0.000   0.000
+
+    5  -0.529  -0.000  -0.334   0.000  -4.221  -0.000  -0.312  -0.334  -0.000
+       -0.529   0.105  -0.000   0.362   0.000   0.106  -0.000  -0.000   0.089
+
+    6  -0.529  -0.312  -0.000  -0.334  -0.000  -4.223  -0.000  -0.000  -0.334
+        0.529  -0.000  -0.089   0.000  -0.106   0.000  -0.106  -0.362   0.000
+
+    7  -0.529  -0.000  -0.334  -0.000  -0.312  -0.000  -4.221  -0.334   0.000
+       -0.529   0.105  -0.000   0.089   0.000   0.106   0.000  -0.000   0.362
+
+    8  -0.218  -0.000  -0.248  -0.000  -0.334  -0.000  -0.334  -3.483  -0.000
+       -0.218   0.089   0.000  -0.000   0.000   0.362   0.000   0.000  -0.000
+
+    9  -0.218  -0.334  -0.000  -0.248  -0.000  -0.334   0.000  -0.000  -3.483
+        0.218  -0.000  -0.000  -0.000  -0.089  -0.000  -0.362   0.000   0.000
+
+ make_epsm1_driver , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+  Average fulfillment of the sum rule on Im[epsilon] for q-point    6 :     92.15  [%]
+
+
+--------------------------------------------------------------------------------
+  q-point number  7        q = ( 0.000000, 0.500000, 0.500000) [r.l.u.]
+--------------------------------------------------------------------------------
+ Using spectral method for the imaginary part =  0
+ Using symmetries to sum only over the IBZ_q  =  1
+ Using faster algorithm based on time reversal symmetry.
+ Memory needed for bbp_ks_distrb: 0.1  [Mb] <<< MEM
+ Will sum 448 (b,b',k,s) states in chi0.
+ Calculating chi0(q,omega,G,G")
+
+ ==== Little Group Info ==== 
+  External point: [ 0.0000E+00,  5.0000E-01,  5.0000E-01]
+  Number of points in the IBZ defined by little group:  8/8
+  Number of operations in the little group: 1/1
+  No time-reversal symmetry with zero umklapp:  1
+  No time-reversal symmetry with non-zero umklapp:  0
+
+  time-reversal symmetry with zero umklapp:  0
+  time-reversal symmetry with non-zero umklapp:  0
+
+ Calculation status: 8 k-points to be completed
+ chi0: ik_bz: 1/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 2/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 3/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 4/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 5/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ ...
+cchi0 , wall:  0.06 [s] , cpu:  0.06 [s] <<< TIME
+  chi0(G,G') at the    1 th omega   0.0000   0.0000 [eV]
+  chi0(q =  7, omega =   1, G,G')
+       1       2       3       4       5       6       7       8       9
+    1  -8.387  -1.042  -1.711  -1.711  -1.042  -1.711  -1.711  -1.042  -1.042
+        0.000  -1.042   1.711  -1.711   1.042  -1.711   1.711   1.042  -1.042
+
+    2  -1.042  -8.978   0.000  -1.180   0.000  -1.180   0.000   0.000  -0.092
+        1.042   0.000  -1.694  -0.000  -0.000  -0.000  -0.457  -0.000   0.000
+
+    3  -1.711   0.000  -8.130  -0.000  -1.180  -0.000  -1.280  -1.180   0.000
+       -1.711   1.694   0.000   0.307  -0.000   0.307  -0.000  -0.000   0.457
+
+    4  -1.711  -1.180  -0.000  -8.129   0.000  -1.283  -0.000   0.000  -1.180
+        1.711   0.000  -0.307   0.000  -1.693   0.000  -0.308  -0.458   0.000
+
+    5  -1.042   0.000  -1.180   0.000  -8.978   0.000  -1.180  -0.092   0.000
+       -1.042   0.000   0.000   1.693   0.000   0.457   0.000  -0.000  -0.000
+
+    6  -1.711  -1.180  -0.000  -1.283   0.000  -8.132  -0.000   0.000  -1.180
+        1.711   0.000  -0.307  -0.000  -0.457   0.000  -0.308  -1.694   0.000
+
+    7  -1.711   0.000  -1.280  -0.000  -1.180  -0.000  -8.134  -1.180   0.000
+       -1.711   0.457   0.000   0.308  -0.000   0.308   0.000  -0.000   1.694
+
+    8  -1.042   0.000  -1.180   0.000  -0.092   0.000  -1.180  -8.978   0.000
+       -1.042   0.000   0.000   0.458   0.000   1.694   0.000   0.000  -0.000
+
+    9  -1.042  -0.092   0.000  -1.180   0.000  -1.180   0.000   0.000  -8.978
+        1.042  -0.000  -0.457  -0.000   0.000  -0.000  -1.694   0.000   0.000
+
+  chi0(G,G') at the    2 th omega   0.0000  31.1085 [eV]
+  chi0(q =  7, omega =   2, G,G')
+       1       2       3       4       5       6       7       8       9
+    1  -2.406  -0.218  -0.529  -0.529  -0.218  -0.529  -0.529  -0.218  -0.218
+        0.000  -0.218   0.529  -0.529   0.218  -0.529   0.529   0.218  -0.218
+
+    2  -0.218  -3.483   0.000  -0.334  -0.000  -0.334  -0.000  -0.000  -0.248
+        0.218   0.000  -0.362  -0.000  -0.000  -0.000  -0.089  -0.000   0.000
+
+    3  -0.529   0.000  -4.220  -0.000  -0.334  -0.000  -0.312  -0.334  -0.000
+       -0.529   0.362   0.000   0.105  -0.000   0.106  -0.000  -0.000   0.089
+
+    4  -0.529  -0.334  -0.000  -4.219   0.000  -0.315  -0.000  -0.000  -0.334
+        0.529   0.000  -0.105   0.000  -0.361   0.000  -0.106  -0.089   0.000
+
+    5  -0.218  -0.000  -0.334   0.000  -3.483  -0.000  -0.334  -0.248  -0.000
+       -0.218   0.000   0.000   0.361   0.000   0.089   0.000  -0.000  -0.000
+
+    6  -0.529  -0.334  -0.000  -0.315  -0.000  -4.222  -0.000  -0.000  -0.334
+        0.529   0.000  -0.106  -0.000  -0.089   0.000  -0.106  -0.362   0.000
+
+    7  -0.529  -0.000  -0.312  -0.000  -0.334  -0.000  -4.224  -0.334   0.000
+       -0.529   0.089   0.000   0.106  -0.000   0.106   0.000  -0.000   0.362
+
+    8  -0.218  -0.000  -0.334  -0.000  -0.248  -0.000  -0.334  -3.483  -0.000
+       -0.218   0.000   0.000   0.089   0.000   0.362   0.000   0.000  -0.000
+
+    9  -0.218  -0.248  -0.000  -0.334  -0.000  -0.334   0.000  -0.000  -3.483
+        0.218  -0.000  -0.089  -0.000   0.000  -0.000  -0.362   0.000   0.000
+
+ make_epsm1_driver , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+  Average fulfillment of the sum rule on Im[epsilon] for q-point    7 :     92.17  [%]
+
+
+--------------------------------------------------------------------------------
+  q-point number  8        q = ( 0.500000, 0.500000, 0.500000) [r.l.u.]
+--------------------------------------------------------------------------------
+ Using spectral method for the imaginary part =  0
+ Using symmetries to sum only over the IBZ_q  =  1
+ Using faster algorithm based on time reversal symmetry.
+ Memory needed for bbp_ks_distrb: 0.1  [Mb] <<< MEM
+ Will sum 448 (b,b',k,s) states in chi0.
+ Calculating chi0(q,omega,G,G")
+
+ ==== Little Group Info ==== 
+  External point: [ 5.0000E-01,  5.0000E-01,  5.0000E-01]
+  Number of points in the IBZ defined by little group:  8/8
+  Number of operations in the little group: 1/1
+  No time-reversal symmetry with zero umklapp:  1
+  No time-reversal symmetry with non-zero umklapp:  0
+
+  time-reversal symmetry with zero umklapp:  0
+  time-reversal symmetry with non-zero umklapp:  0
+
+ Calculation status: 8 k-points to be completed
+ chi0: ik_bz: 1/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 2/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 3/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 4/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ chi0: ik_bz: 5/8, spin: 1 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ ...
+cchi0 , wall:  0.05 [s] , cpu:  0.05 [s] <<< TIME
+  chi0(G,G') at the    1 th omega   0.0000   0.0000 [eV]
+  chi0(q =  8, omega =   1, G,G')
+       1       2       3       4       5       6       7       8       9
+    1  -6.379  -1.229  -1.435  -1.229  -1.435  -1.229  -1.155  -1.435   1.233
+        0.000  -1.229   1.435  -1.229   1.435  -1.229   1.155   1.435   1.233
+
+    2  -1.229  -8.507   0.000  -1.319   0.000  -1.319  -0.000   0.000  -0.685
+        1.229   0.000  -2.021   0.000  -0.471   0.000  -0.709  -0.471   0.000
+
+    3  -1.435   0.000  -9.929   0.000  -1.680   0.000  -1.255  -1.680  -0.000
+       -1.435   2.021   0.000   0.471   0.000   0.471   0.000  -0.000   0.857
+
+    4  -1.229  -1.319   0.000  -8.508   0.000  -1.320  -0.000   0.000  -0.685
+        1.229  -0.000  -0.471   0.000  -2.021  -0.000  -0.709  -0.471   0.000
+
+    5  -1.435   0.000  -1.680   0.000  -9.929   0.000  -1.255  -1.680  -0.000
+       -1.435   0.471  -0.000   2.021   0.000   0.471   0.000  -0.000   0.857
+
+    6  -1.229  -1.319   0.000  -1.320   0.000  -8.509  -0.000   0.000  -0.685
+        1.229  -0.000  -0.471   0.000  -0.471   0.000  -0.709  -2.021   0.000
+
+    7  -1.155  -0.000  -1.255  -0.000  -1.255  -0.000  -7.837  -1.254  -0.000
+       -1.155   0.709  -0.000   0.709  -0.000   0.709   0.000  -0.000   2.902
+
+    8  -1.435   0.000  -1.680   0.000  -1.680   0.000  -1.254  -9.929  -0.000
+       -1.435   0.471   0.000   0.471   0.000   2.021   0.000   0.000   0.857
+
+    9   1.233  -0.685  -0.000  -0.685  -0.000  -0.685  -0.000  -0.000  -6.379
+       -1.233  -0.000  -0.857  -0.000  -0.857  -0.000  -2.902  -0.857   0.000
+
+  chi0(G,G') at the    2 th omega   0.0000  31.1085 [eV]
+  chi0(q =  8, omega =   2, G,G')
+       1       2       3       4       5       6       7       8       9
+    1  -1.918  -0.412  -0.276  -0.412  -0.276  -0.412  -0.479  -0.276   0.256
+        0.000  -0.412   0.276  -0.412   0.276  -0.412   0.479   0.276   0.256
+
+    2  -0.412  -4.308   0.000  -0.349  -0.000  -0.350  -0.000  -0.000  -0.231
+        0.412   0.000  -0.427   0.000  -0.093   0.000  -0.138  -0.093   0.000
+
+    3  -0.276   0.000  -3.964  -0.000  -0.411  -0.000  -0.310  -0.411  -0.000
+       -0.276   0.427   0.000   0.093   0.000   0.093   0.000  -0.000   0.098
+
+    4  -0.412  -0.349  -0.000  -4.309   0.000  -0.351  -0.000  -0.000  -0.231
+        0.412  -0.000  -0.093   0.000  -0.427   0.000  -0.138  -0.093   0.000
+
+    5  -0.276  -0.000  -0.411   0.000  -3.964  -0.000  -0.309  -0.411  -0.000
+       -0.276   0.093  -0.000   0.427   0.000   0.093   0.000  -0.000   0.098
+
+    6  -0.412  -0.350  -0.000  -0.351  -0.000  -4.310  -0.000  -0.000  -0.231
+        0.412  -0.000  -0.093  -0.000  -0.093   0.000  -0.139  -0.427   0.000
+
+    7  -0.479  -0.000  -0.310  -0.000  -0.309  -0.000  -4.083  -0.309  -0.000
+       -0.479   0.138  -0.000   0.138  -0.000   0.139   0.000  -0.000   0.491
+
+    8  -0.276  -0.000  -0.411  -0.000  -0.411  -0.000  -0.309  -3.964  -0.000
+       -0.276   0.093   0.000   0.093   0.000   0.427   0.000   0.000   0.098
+
+    9   0.256  -0.231  -0.000  -0.231  -0.000  -0.231  -0.000  -0.000  -1.918
+       -0.256  -0.000  -0.098  -0.000  -0.098  -0.000  -0.491  -0.098   0.000
+
+ make_epsm1_driver , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+  Average fulfillment of the sum rule on Im[epsilon] for q-point    8 :     92.57  [%]
+ dataset: 2 , wall:  0.58 [s] , cpu:  0.57 [s] <<< TIME
+
+== END DATASET(S) ==============================================================
+================================================================================
+  
+ -outvars: echo values of variables after computation  --------
+ 
+ These variables are accessible in NetCDF format (gwo_OUT.nc)
+
+-          iomode           3
+            acell      1.0000000000E+00  1.0000000000E+00  1.0000000000E+00 Bohr
+              amu      1.20110000E+01
+             ecut      4.50000000E+01 Hartree
+          ecuteps1     0.00000000E+00 Hartree
+          ecuteps2     1.00000000E+01 Hartree
+          ecutwfn1     0.00000000E+00 Hartree
+          ecutwfn2     4.50000000E+01 Hartree
+-          fftalg         312
+           getwfk          -1
+             iscf          -2
+           istwfk        2    3    6    7    4    5    8    9
+              ixc          11
+           jdtset        1    2
+              kpt      0.00000000E+00  0.00000000E+00  0.00000000E+00
+                       5.00000000E-01  0.00000000E+00  0.00000000E+00
+                       0.00000000E+00  5.00000000E-01  0.00000000E+00
+                       5.00000000E-01  5.00000000E-01  0.00000000E+00
+                       0.00000000E+00  0.00000000E+00  5.00000000E-01
+                       5.00000000E-01  0.00000000E+00  5.00000000E-01
+                       0.00000000E+00  5.00000000E-01  5.00000000E-01
+                       5.00000000E-01  5.00000000E-01  5.00000000E-01
+         kptrlatt        2    0    0      0    2    0      0    0    2
+          kptrlen      9.54735576E+00
+P           mkmem           2
+            natom           2
+            nband1         70
+            nband2         60
+           nbdbuf1          7
+           nbdbuf2          6
+           ndtset           2
+            ngfft          30      30      30
+             nkpt           8
+           npweps1          0
+           npweps2        113
+           npwwfn1          0
+           npwwfn2       1067
+            nstep         150
+             nsym           1
+           ntypat           1
+        optdriver1          0
+        optdriver2          3
+          ppmodel1          1
+          ppmodel2          4
+            rprim      0.0000000000E+00  3.3755000000E+00  3.3755000000E+00
+                       3.3755000000E+00  0.0000000000E+00  3.3755000000E+00
+                       3.3755000000E+00  3.3755000000E+00  0.0000000000E+00
+          spgroup           1
+           tolwfr      1.00000000E-18
+            typat      1  1
+              wtk        0.12500    0.12500    0.12500    0.12500    0.12500    0.12500
+                         0.12500    0.12500
+           xangst      0.0000000000E+00  0.0000000000E+00  0.0000000000E+00
+                       8.9311883710E-01  8.9311883710E-01  8.9311883710E-01
+            xcart      0.0000000000E+00  0.0000000000E+00  0.0000000000E+00
+                       1.6877500000E+00  1.6877500000E+00  1.6877500000E+00
+             xred      0.0000000000E+00  0.0000000000E+00  0.0000000000E+00
+                       2.5000000000E-01  2.5000000000E-01  2.5000000000E-01
+            znucl        6.00000
+
+================================================================================
+
+--- !COMMENT
+src_file: m_symfind.F90
+src_line: 780
+message: |
+    The tolerance on symmetries =   1.000E-05 is bigger than 1.0e-8.
+    In order to avoid spurious effects, the atomic coordinates have been
+    symmetrized before storing them in the dataset internal variable.
+    So, do not be surprised by the fact that your input variables (xcart, xred, ...)
+    do not correspond exactly to the ones echoed by ABINIT, the latter being used to do the calculations.
+    This is not a problem per se.
+    Still, in order to avoid this symmetrization (e.g. for specific debugging/development), decrease tolsym to 1.0e-8 or lower,
+    or (much preferred) use input primitive vectors that are accurate to better than 1.0e-8.
+    This message will only be printed once, even if there are other datasets where tolsym is bigger than 1.0e-8.
+...
+
+
+ symlatt: the Bravais lattice is cF (face-centered cubic)
+ symspgr: spgroup= 227  Fd -3 m   (=Oh^7)
+ symspgr: optical characteristics = isotropic
+
+ The spacegroup number, the magnetic point group, and/or the number of symmetries
+ have changed between the initial recognition based on the input file
+ and a postprocessing based on the final acell, rprim, and xred.
+ These modifications are detailed below.
+ The updated tnons, symrel or symrel have NOT been reported in the final echo of variables after computation.
+ Such change of spacegroup, or magnetic point group might happen in several cases.
+ (1) If spgroup (+ptgroupma) defined in the input file, but the actual groups are supergroups of these; 
+ (2) If symrel, tnons (+symafm) defined in the input file, while the system is more symmetric;
+ (3) If the geometry has been optimized and the final structure is more symmetric than the initial one;
+ (4) In case of GW of BSE calculation with inversion symmetry, as nsym has been reduced in such
+       dataset, excluding the improper symmetry operations (with determinant=-1), but not in the postprocessing.
+
+ Initial data. jdtset, iimage, nsym=       1       1       1
+ DATASET    1 : space group P1 (#  1); Bravais aP (primitive triclinic)
+ Final data.   jdtset, iimage, nsym=       1       1      48
+ DATASET    1 : space group Fd -3 m (#227); Bravais cF (face-center cubic)
+
+ symlatt: the Bravais lattice is cF (face-centered cubic)
+ symspgr: spgroup= 227  Fd -3 m   (=Oh^7)
+ symspgr: optical characteristics = isotropic
+
+ Initial data. jdtset, iimage, nsym=       2       1       1
+ DATASET    2 : space group P1 (#  1); Bravais aP (primitive triclinic)
+ Final data.   jdtset, iimage, nsym=       2       1      48
+ DATASET    2 : space group Fd -3 m (#227); Bravais cF (face-center cubic)
+
+================================================================================
+  
+ Proc.   0 individual time (sec): cpu=          2.5  wall=          2.6
+
+ Calculation completed.
+.Delivered   0 WARNINGs and   0 COMMENTs to log file.
+
+--- !FinalSummary
+program: abinit
+version: 10.7.0.3
+start_datetime: Tue Jan 13 14:09:59 2026
+end_datetime: Tue Jan 13 14:10:01 2026
+overall_cpu_time:          10.0
+overall_wall_time:          10.3
+exit_requested_by_user: no 
+timelimit: 0
+pseudos: 
+    C   : 8af239e6261c16367070328997070877
+usepaw: 0
+mpi_procs: 4
+omp_threads: 1
+num_warnings: 0
+num_comments: 0
+...
+- [ALL OK] MEMORY CONSUMPTION REPORT FOR C CODE:
+-   There were 89 allocations and 89 deallocations in C code
+- [ALL OK] MEMORY CONSUMPTION REPORT FOR FORTRAN CODE:
+-   There were 957600 allocations and 957600 deallocations in Fortran
+-   Remaining memory at the end of the calculation is 0
